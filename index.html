@@ -118,6 +118,7 @@ header,form,section,#status{padding-left:max(16px,env(safe-area-inset-left));pad
 <button class="go" id="go">Find routes</button></form>
 <div id="status" role="status"></div>
 <section id="results" hidden><h2>Routes, fastest first</h2><div id="routes"></div><p class="hint" id="times"></p></section>
+<section><h2>Voice</h2><label class="layer" for="vo" style="grid-template-columns:24px minmax(0,1fr)"><input type="checkbox" id="vo" checked><span>Natural voice<small id="vo-note" role="status"></small></span></label><button type="button" id="vo-try" style="margin-top:12px">Hear the voice</button></section>
 <section><h2>Show on the map</h2><div id="layers"></div><label class="layer" for="smp" style="grid-template-columns:24px minmax(0,1fr)"><input type="checkbox" id="smp" checked><span>Show sample pins<small>Made-up examples, for while live traffic is off</small></span></label></section>
 <section><h2>Live UK traffic</h2><p id="live-state" role="status" style="font-weight:600;margin:0 0 8px"></p>
 <details><summary>Connect a TomTom key</summary><ol style="padding-left:22px;margin:0 0 10px"><li>Create a free account at <a href="https://my.tomtom.com/" target="_blank" rel="noopener">my.tomtom.com</a>.</li><li>Open <a href="https://my.tomtom.com/keys" target="_blank" rel="noopener">API &amp; SDK Keys</a> and copy “My first API key”.</li><li>Paste it here. It is saved in this browser only.</li></ol>
@@ -343,7 +344,8 @@ const SRC={};
 const NOTE={bridge:['Low bridges and height limits','OpenStreetMap, real map data saved on '+DATE+'. Volunteers add it, so some limits are missing.'],
  place:['Lorry parks and services','OpenStreetMap, real map data saved on '+DATE+'.'],tfl:['London incidents and roadworks','Transport for London, live.'],
  route:['Routes','Valhalla truck routing on OpenStreetMap, using your height, width, length and weight.'],
- live:['Traffic, crashes and closures across the UK','TomTom.']};
+ live:['Traffic, crashes and closures across the UK','TomTom.'],
+ voice:['Natural voice','Cori Samuel, a volunteer reader, from the Hi-Fi TTS recordings (CC BY 4.0). Made with Piper, eSpeak NG and ONNX Runtime. It runs on your device.']};
 function src(k,s){if(k)SRC[k]=s;$('src').replaceChildren(...Object.entries(NOTE).map(([k,[a,b]])=>{const li=el('li');li.append(el('strong','',a+': '),b+(SRC[k]?' '+SRC[k]:''));return li}))}
 src();
 const LAYERS=[['bridge','4.2','Low bridges','Lower than your lorry plus spare room'],['closed','×','Road blocks and closures','Live across the UK once connected'],['future','×','Future road closures','Live across the UK once connected'],['jam','≡','Congestion','Live across the UK once connected'],['crash','!','Crashes and accidents','Live across the UK once connected'],['park','P','Lorry parks','Parking tagged for lorries'],['serv','S','Service stations','Motorway services and rest areas']];
@@ -460,12 +462,12 @@ async function find(){
   if(!$('hm').validity.valid){$('hm').reportValidity();return}
   const id=++runId,live=()=>id===runId;busy=true;liveNote='';$('go').disabled=true;routes=[];$('results').hidden=true;drawRoutes();draw();
   try{
-    say('Finding your places');const a=await place('from');if(!live())return;await new Promise(r=>setTimeout(r,1100));const b=await place('to');if(!live())return;ends=[a.name||a.q,b.name||b.q];
+    loadVoice();say('Finding your places');const a=await place('from');if(!live())return;await new Promise(r=>setTimeout(r,1100));const b=await place('to');if(!live())return;ends=[a.name||a.q,b.name||b.q];
     say('Working out lorry routes');
     let l;try{l=await askAny(a,b)}catch(e){throw new Error(/no path/i.test(e.message)?'No road route was found for a lorry this size between these places.':/distance/i.test(e.message)?'That trip is too long for the free routing service.':'The routing service is not answering. Try again in a minute.')}
     if(!live())return;checkBridges(l);
     l=await detour(a,b,l,false);if(!live())return;
-    routes=rank(l).slice(0,4);sel=0;$('results').hidden=false;noteLive();drawRoutes();fit();refreshView();
+    routes=rank(l).slice(0,4);sel=0;$('results').hidden=false;noteLive();drawRoutes();fit();refreshView();greet();
     say(routes[0].hits.length?'No route without a low bridge was found for this height.':liveNote,true);
     $('results').scrollIntoView({block:'start'});
     if(routes.some(r=>r.live)){try{await routeIncidents(routes.filter(r=>r.live))}catch{if(live())src('live','Closures along the route did not load.')}if(live()){list();draw()}}
@@ -479,22 +481,88 @@ const canSpeak='speechSynthesis'in window;let step=-1,playing=false,utter=null;
 /* The most natural British voice this device offers. */
 function bestVoice(){const rank=v=>(/premium|natural|neural/i.test(v.name+v.voiceURI)?8:/enhanced|google/i.test(v.name+v.voiceURI)?6:/siri/i.test(v.name+v.voiceURI)?5:0)-(/eloquence|espeak/i.test(v.voiceURI+v.name)||/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name)?4:0)+(v.default?.5:0);
   return speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-')==='en-GB').sort((a,b)=>rank(b)-rank(a))[0]}
-function hush(){step=-1;playing=false;utter=null;if(canSpeak)speechSynthesis.cancel()}
+/* ---------- natural voice ---------- */
+/* A real-sounding British voice that runs on the device, in web/voice/. The phone's own voice steps in while it loads,
+   when it is switched off, or when it is too slow, so a warning is never lost. */
+const SIZES={model:32002145,wasm:10595041};
+const VOICE={state:'off',on:store.get('lorry.voice')!=='0',pct:0,id:0,jobs:new Map(),made:new Map(),q:[],cur:null,ctx:null,log:[]};
+const natural=()=>VOICE.on&&VOICE.state==='ready'&&VOICE.ctx?.state==='running';
+const canTalk=()=>canSpeak||VOICE.state==='ready';
+function voiceShow(){
+  const v=VOICE,mb=Math.round((SIZES.model+SIZES.wasm+1.5e6)/1e6);
+  $('vo-note').textContent=!v.on?"Off. Your phone's own voice is used.":v.state==='ready'?'Ready, and saved on this device.':v.state==='load'?(v.pct<100?'Downloading, '+v.pct+'%':'Getting ready'):v.state==='failed'?"Could not load, so your phone's own voice is used. Refresh the page to try again.":'Sounds like a real person. Downloads '+mb+' MB once, when you find a route.';
+}
+function loadVoice(){
+  const v=VOICE;if(!v.on||v.state!=='off')return;
+  if(!window.Worker||!window.WebAssembly||location.protocol==='file:'){v.state='failed';voiceShow();return}
+  v.state='load';v.pct=0;voiceShow();
+  const fail=()=>{v.state='failed';v.worker?.terminate();v.worker=null;for(const j of v.jobs.values())j.no();v.jobs.clear();v.made.clear();voiceShow()};
+  try{v.worker=new Worker('voice/worker.js')}catch{fail();return}
+  v.worker.onerror=fail;
+  v.worker.onmessage=({data:d})=>{
+    if(d.progress!=null){v.pct=d.progress;voiceShow()}else if(d.ready){v.state='ready';voiceShow();greet()}else if(d.failed)fail();
+    else{const j=v.jobs.get(d.id);v.jobs.delete(d.id);if(!j)return;if(d.audio){v.log.push([j.text,d.audio.length/22050,d.ms]);if(v.log.length>200)v.log.shift();j.ok(d.audio)}else{v.made.delete(j.text);j.no()}}
+  };
+  v.worker.postMessage({load:SIZES});
+}
+/* Browsers only let sound start from a tap, so Start, Preview and Read aloud call this. */
+function unlock(){
+  const v=VOICE;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{} // heard even when the phone is set to silent
+  try{v.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(v.ctx.state!=='running')v.ctx.resume().catch(()=>{});const b=v.ctx.createBufferSource();b.buffer=v.ctx.createBuffer(1,1,22050);b.connect(v.ctx.destination);b.start()}catch{}
+  if(canSpeak&&!v.primed){v.primed=true;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
+}
+/* Road numbers the way people say them: A5191 is "A five one nine one", M25 is "M twenty-five". */
+const LETTER={A:'eh',B:'bee',M:'em'},DIGIT=['oh','one','two','three','four','five','six','seven','eight','nine'];
+const human=t=>t.replace(/\b([ABM]) ?(\d+)\b( M\b)?/g,(_,l,n,m)=>LETTER[l]+' '+(n.length<3?n:[...n].map(d=>DIGIT[d]).join(' '))+(m?' em':'')).replace(/\b1st\b/g,'first').replace(/\b2nd\b/g,'second').replace(/\b3rd\b/g,'third').replace(/\b(\d)th\b/g,(_,d)=>['','','','','fourth','fifth','sixth','seventh','eighth','ninth'][d]||d+'th').replace(/\bRd\b/g,'Road').replace(/\bSt\.? (?=[A-Z])/g,'Saint ').replace(/&/g,' and ').replace(/[–—]/g,', ').replace(/[()"]/g,' ').replace(/\s+/g,' ').trim();
+/* Makes speech for a phrase, or hands back what was made earlier. Phrases coming up soon are made in advance. */
+function voiced(text,now){
+  const v=VOICE,t=human(text);let p=v.made.get(t);if(p){if(now&&!p.done)v.worker.postMessage({promote:p.id});return p}
+  const id=++v.id;p=new Promise((ok,no)=>v.jobs.set(id,{ok,no,text:t}));p.id=id;p.then(()=>{p.done=true},()=>{});
+  v.made.set(t,p);if(v.made.size>24)v.made.delete(v.made.keys().next().value);
+  v.worker.postMessage({id,text:t,now});return p;
+}
+const warm=t=>{if(VOICE.on&&VOICE.state==='ready'&&!NAV.muted&&VOICE.jobs.size<4)voiced(t).catch(()=>{})};
+const greet=()=>{const r=routes[sel];if(r&&!NAV.on)for(const p of[false,true])warm(hello(r,p))};
+function quiet(){const v=VOICE,c=v.cur;v.q=[];v.cur=null;if(c){clearTimeout(c.timer);try{c.src?.stop()}catch{}}if(canSpeak)speechSynthesis.cancel()}
+/* Speaks one phrase after another. An urgent phrase drops whatever is being said. */
+function speak(text,{urgent=false,vital=false,fresh=0,end=()=>{}}={}){
+  const v=VOICE;if(urgent){if(v.cur?.vital&&!vital)v.q=v.q.filter(x=>x.vital);else quiet()} // nothing but another warning cuts off a low bridge warning
+  v.q.push({text,end,vital,fresh,t:Date.now()});if(!v.cur)play()}
+function play(){
+  const v=VOICE;v.q=v.q.filter(x=>!x.fresh||Date.now()-x.t<x.fresh);const c=v.cur=v.q.shift()||null;if(!c)return;
+  const done=()=>{if(v.cur!==c)return;clearTimeout(c.timer);v.cur=null;c.end();if(!v.cur)play()};
+  const phone=()=>{
+    if(v.cur!==c||c.phone)return;c.phone=true;clearTimeout(c.timer);v.used='phone';if(!canSpeak)return done();
+    const u=c.u=new SpeechSynthesisUtterance(c.text);u.lang='en-GB';const b=bestVoice();if(b)u.voice=b;u.onend=u.onerror=done;
+    const go=()=>{if(v.cur!==c)return;speechSynthesis.speak(u);c.timer=setTimeout(done,3000+c.text.length*130)}; // some phones never report the end
+    speechSynthesis.speaking?(speechSynthesis.cancel(),setTimeout(go,80)):go();
+  };
+  if(v.ctx&&v.ctx.state!=='running')v.ctx.resume?.().catch(()=>{});
+  if(!natural())return phone();
+  c.timer=setTimeout(phone,2500);
+  voiced(c.text,true).then(a=>{
+    if(v.cur!==c||c.phone)return;if(v.ctx.state!=='running')return phone();clearTimeout(c.timer);v.used='natural';v.wait=Date.now()-c.t;
+    const b=v.ctx.createBuffer(1,a.length,22050);b.copyToChannel(a,0);const s=c.src=v.ctx.createBufferSource();s.buffer=b;s.connect(v.ctx.destination);s.onended=done;s.start();
+    c.timer=setTimeout(done,a.length/22.05+1500);
+  },phone);
+}
+$('vo').checked=VOICE.on;$('vo').onchange=()=>{VOICE.on=$('vo').checked;store.set('lorry.voice',VOICE.on?'1':'0');quiet();voiceShow();if(VOICE.on&&routes.length)loadVoice()};
+$('vo-try').onclick=()=>{unlock();loadVoice();const hear=()=>speak('In 200 yards, turn right onto the A49. Then watch for a low bridge.',{urgent:true});if(!VOICE.on||VOICE.state!=='load')return setTimeout(hear,150);const t=setInterval(()=>{if(VOICE.state!=='load'){clearInterval(t);hear()}},300)};
+voiceShow();
+
+function hush(){step=-1;playing=false;utter=null;quiet()}
 const spoken=t=>t.replace(/\bA(\d+)\(M\)/g,'A $1 M').replace(/\b([AMB])(\d+)/g,'$1 $2');
 function speakStep(r,n,go){
-  step=Math.max(0,Math.min(r.steps.length-1,n));playing=go;speechSynthesis.cancel();
+  step=Math.max(0,Math.min(r.steps.length-1,n));playing=go;unlock();
   const warn=step===0&&r.hits.length?'Warning. This route has a height limit of '+Math.floor(r.hits[0].h*100+1e-6)/100+' metres. Do not use it. ':'';
-  const u=utter=new SpeechSynthesisUtterance(warn+spoken(r.steps[step].say));u.lang='en-GB';
-  const v=bestVoice();if(v)u.voice=v;
-  u.onend=()=>{if(utter!==u)return;if(playing&&step<r.steps.length-1)speakStep(r,step+1,true);else{playing=false;voiceDraw(r)}};
-  u.onerror=()=>{if(utter===u){playing=false;voiceDraw(r)}};
-  speechSynthesis.speak(u);voiceDraw(r);
+  const u=utter={};speak(warn+spoken(r.steps[step].say),{urgent:true,end:()=>{if(utter!==u)return;if(playing&&step<r.steps.length-1)speakStep(r,step+1,true);else{playing=false;voiceDraw(r)}}});
+  if(r.steps[step+1])warm(spoken(r.steps[step+1].say));voiceDraw(r);
 }
 function voiceDraw(r){const b=document.querySelector('.voice');if(b)b.replaceWith(voiceBar(r))}
 function voiceBar(r){
   const d=el('div','voice'),n=r.steps.length;d.append(el('p','',step<0?'Spoken directions':'Step '+(step+1)+' of '+n+': '+r.steps[step].text));
   const B=(t,f,off)=>{const b=el('button','',t);b.type='button';b.disabled=!!off;b.onclick=f;d.append(b)};
-  B(playing?'Stop':step<0?'Read aloud':'Carry on',()=>{if(playing){playing=false;utter=null;speechSynthesis.cancel();voiceDraw(r)}else speakStep(r,step<0?0:Math.min(step+(step<n-1?1:0),n-1),true)});
+  B(playing?'Stop':step<0?'Read aloud':'Carry on',()=>{if(playing){playing=false;utter=null;quiet();voiceDraw(r)}else speakStep(r,step<0?0:Math.min(step+(step<n-1?1:0),n-1),true)});
   B('Back',()=>speakStep(r,step-1,false),step<1);B(step<0?'First step':'Next',()=>speakStep(r,step+1,false),step>=n-1);B('Repeat',()=>speakStep(r,step,false),step<0);
   return d;
 }
@@ -522,7 +590,7 @@ function list(){
     if(i===sel){
       const low=r.hits.some(k=>k.h<=H),g=el('div','drive');
       if(!low){const a=el('button','start','Start driving'),p=el('button','','Preview');a.type=p.type='button';a.onclick=()=>startNav(r,false);p.onclick=()=>startNav(r,true);g.append(a,p);c.append(g,el('p','small','Press Start while parked, with the phone in a holder. After that it is hands free.'))}
-      const d=el('details'),o=el('ol');d.append(el('summary','','Directions'),o);r.steps.forEach(s=>o.append(el('li','',s.text)));if(canSpeak)d.append(voiceBar(r));c.append(d)}
+      const d=el('details'),o=el('ol');d.append(el('summary','','Directions'),o);r.steps.forEach(s=>o.append(el('li','',s.text)));if(canTalk())d.append(voiceBar(r));c.append(d)}
     return c}));
 }
 function select(i){if(i===sel)return;hush();sel=i;list();drawRoutes();draw()}
@@ -574,24 +642,21 @@ function snap(r,p,last){if(last!=null){const s=snapAll(r,p,last-60,last+2500);if
 function pointAt(r,m){let lo=1,hi=r.cum.length-1;while(lo<hi){const k=lo+hi>>1;r.cum[k]<m?lo=k+1:hi=k}const a=r.line[lo-1],b=r.line[lo],L=r.cum[lo]-r.cum[lo-1],t=L?Math.max(0,Math.min(1,(m-r.cum[lo-1])/L)):0;return{p:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],b:bearing(a,b)}}
 function timeAt(r,m){const T=r.times;for(let i=1;i<T.length;i++)if(m<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i];return b>a?x+(y-x)*(m-a)/(b-a):y}return r.time}
 
-/* One voice at a time. A turn that is due now cuts off anything less urgent. */
-function talk(t,urgent){
-  NAV.lastSaid=t;NAV.log?.push(t);if(!canSpeak||NAV.muted)return;
-  const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const v=bestVoice();if(v)u.voice=v;NAV.u=u;speechSynthesis.speak(u)};
-  if(urgent&&speechSynthesis.speaking){speechSynthesis.cancel();setTimeout(go,80)}else go();
-}
+/* A turn that is due now cuts off anything less urgent. */
+function talk(t,urgent,vital){NAV.lastSaid=t;NAV.log?.push(t);if(!canTalk()||NAV.muted)return;speak(t,{urgent,vital,fresh:vital?0:8000})}
 async function stayAwake(){try{if(NAV.on&&!document.hidden)NAV.lock=await navigator.wakeLock?.request('screen')}catch{NAV.lock=null}}
 document.addEventListener('visibilitychange',()=>{if(NAV.on&&!document.hidden){stayAwake();NAV.lastFix=Date.now()}});
 
+const hello=(r,preview)=>(preview?'Preview. ':'')+'Starting route to '+$('to').value+'. '+durSay(r.time)+'.';
 function startNav(r,preview){
-  if(NAV.on)return;hush();
+  if(NAV.on)return;unlock();hush();
   if(!preview&&!navigator.geolocation){say('This browser cannot share your location.',true);return}
   const n=NAV;Object.assign(n,{on:true,preview,r:prepare(r),at:null,off:0,wrong:0,speed:0,follow:true,hold:false,z:null,busy:false,lastPlan:Date.now(),lastFix:Date.now(),tries:0,drawAt:null,shown:null,fix:null,arrived:false,incN:0,session:(n.session||0)+1});
   n.r.turns.forEach(t=>t.told={});n.r.alerts.forEach(a=>a.told=false);
   n.dest={...chosen.to,at:chosen.to.at};
   document.body.classList.add('nav');document.body.classList.remove('bigmap');$('big').textContent='Bigger map';
   $('nav-prev').hidden=!preview;$('nav-mute').textContent=n.muted?'Sound on':'Mute';strip('');
-  talk((preview?'Preview. ':'')+'Starting route to '+$('to').value+'. '+durSay(r.time)+'.',true);
+  talk(hello(r,preview),true);for(const t of['Finding a new route.','New route found.','Warning. I cannot find a route from here without a low bridge. Stop somewhere safe and check.'])warm(t);
   document.documentElement.requestFullscreen?.().catch(()=>{});stayAwake();
   if(map){map.resize();map.dragRotate.disable()}
   if(!n.arrow){const e=el('div','lorry');e.innerHTML='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff" stroke="#00539f" stroke-width="3"/><path d="M24 7 37 37l-13-7-13 7z" fill="#00539f"/></svg>';n.arrow=e}
@@ -604,7 +669,7 @@ function startNav(r,preview){
 }
 function stopNav(){
   const n=NAV;if(!n.on)return;n.on=false;n.session++;if(n.watch!=null)navigator.geolocation.clearWatch(n.watch);n.watch=null;clearInterval(n.timer);cancelAnimationFrame(n.raf);n.lock?.release?.().catch(()=>{});n.lock=null;
-  if(canSpeak)speechSynthesis.cancel();n.mark?.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  quiet();n.mark?.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   document.body.classList.remove('nav');
   if(!n.preview&&n.r&&!routes.includes(n.r)){routes=[n.r];sel=0}
   if(map){map.resize();map.dragRotate.enable();map.jumpTo({pitch:0,bearing:0,padding:{top:0,bottom:0,left:0,right:0}})}
@@ -631,23 +696,27 @@ function onFix(f){
   guide();
   if(r.live&&!n.preview&&Date.now()-n.lastPlan>3e5)replan('traffic');
 }
+const thenOf=(t,x,v)=>x&&x.at-t.at<v*12&&x.kind!=='arrive'?', then '+lower(say1(x.text)):'';
 function guide(){
   const n=NAV,r=n.r,v=Math.max(n.speed,5);
   const t=r.turns.find(x=>x.at>n.at+8),left=r.len-n.at;n.next=t;n.near=t?t.at-n.at:left;
   if(left<35&&!n.arrived){n.arrived=true;talk('You have arrived.',true);strip('You have arrived');banner();clearInterval(n.timer);return}
   if(n.arrived)return;
   // Low bridges and trouble ahead come before ordinary turn calls.
-  for(const a of r.alerts){const d=a.at-n.at;if(!a.told&&d>0&&d<(a.bad?1.2*MI:2*MI)){a.told=true;talk((d>300?'In '+metresSay(d)+'. ':'')+say1(a.say),a.bad)}}
+  for(const a of r.alerts){const d=a.at-n.at;if(!a.told&&d>0&&d<(a.bad?1.2*MI:2*MI)){a.told=true;talk((d>300?'In '+metresSay(d)+'. ':'')+say1(a.say)+'.',a.bad,a.bad)}}
   if(t){
     const d=t.at-n.at,fast=v>17,due=Math.max(60,v*(fast?11:7)),stages=[[due,'now'],[fast?805:320,'mid'],...(fast?[[MI*1.05,'far']]:[])];
     const hit=stages.find(([m])=>d<=m);
     if(hit&&!t.told[hit[1]]){
       for(const[m,k]of stages)if(m>=hit[0])t.told[k]=true;
-      const after=r.turns[r.turns.indexOf(t)+1],then=hit[1]==='now'&&after&&after.at-t.at<v*12&&after.kind!=='arrive'?', then '+lower(say1(after.text)):'';
-      if(t.kind==='arrive'){if(hit[1]!=='now')talk('In '+metresSay(d)+', you will reach your destination.')}
-      else talk((hit[1]==='now'?say1(t.text):'In '+metresSay(d)+', '+lower(say1(t.text)))+then+'.',hit[1]==='now');
+      const after=r.turns[r.turns.indexOf(t)+1],then=hit[1]==='now'?thenOf(t,after,v):'',near=Math.abs(d-hit[0])<Math.max(40,hit[0]*.12)?hit[0]:d;
+      if(t.kind==='arrive'){if(hit[1]!=='now')talk('In '+metresSay(near)+', you will reach your destination.')}
+      else talk((hit[1]==='now'?say1(t.text):'In '+metresSay(near)+', '+lower(say1(t.text)))+then+'.',hit[1]==='now');
     }else if(n.said!==t&&d>3*MI&&n.said)talk('Continue for '+metresSay(d)+'.');
     n.said=t;
+    // Get the next phrase ready before it is needed.
+    const soon=stages.filter(([m,k])=>d>m&&!t.told[k]).sort((a,b)=>b[0]-a[0])[0];
+    if(soon&&d-soon[0]<v*25)warm(soon[1]==='now'?say1(t.text)+thenOf(t,r.turns[r.turns.indexOf(t)+1],v)+'.':'In '+metresSay(soon[0])+', '+(t.kind==='arrive'?'you will reach your destination.':lower(say1(t.text))+'.'));
   }
   if(!n.drawAt||dist(n.drawAt,n.target.p)>1500){n.drawAt=n.target.p;draw()}
   banner();
@@ -682,7 +751,7 @@ async function replan(why){
   try{
     const l=await plan(from,n.dest,true);if(!n.on||n.session!==id||n.arrived)return;
     const okd=l.filter(r=>!r.hits.some(h=>h.h<=H));
-    if(!okd.length){n.noWay=why==='off';strip('No way round a low bridge was found. Stop somewhere safe and check your route.',true);if(!n.warned||Date.now()-n.warned>6e4){n.warned=Date.now();talk('Warning. I cannot find a route from here without a low bridge. Stop somewhere safe and check.',true)}return}
+    if(!okd.length){n.noWay=why==='off';strip('No way round a low bridge was found. Stop somewhere safe and check your route.',true);if(!n.warned||Date.now()-n.warned>6e4){n.warned=Date.now();talk('Warning. I cannot find a route from here without a low bridge. Stop somewhere safe and check.',true,true)}return}
     n.noWay=false;let r=okd[0];
     if(why==='traffic'){ // stay on this road unless another is clearly quicker
       const old=n.r,same=okd.find(x=>overlap(old,x)>.95);
@@ -699,7 +768,7 @@ async function replan(why){
 async function aheadIncidents(r,id){try{const b=routeBoxes(r.line)[0];await loadBox(b);matchIncidents(r);if(NAV.on&&NAV.session===id&&NAV.r===r){alerts(r);draw()}}catch{}}
 
 $('nav-end').onclick=stopNav;
-$('nav-mute').onclick=()=>{NAV.muted=!NAV.muted;store.set('lorry.muted',NAV.muted?'1':'0');$('nav-mute').textContent=NAV.muted?'Sound on':'Mute';if(NAV.muted&&canSpeak)speechSynthesis.cancel();else talk('Sound on.')};
+$('nav-mute').onclick=()=>{NAV.muted=!NAV.muted;store.set('lorry.muted',NAV.muted?'1':'0');$('nav-mute').textContent=NAV.muted?'Sound on':'Mute';if(NAV.muted)quiet();else talk('Sound on.')};
 $('nav-centre').onclick=()=>{const n=NAV;n.follow=true;n.hold=false;n.z=map?.getZoom();banner()};
 /* Dragging, pinching or double tapping hands the map to the driver until they press Re-centre.
    Touching it stops the follow camera at once, because that camera would cancel the pinch. */
@@ -715,7 +784,7 @@ if(map){
 $('loc').onclick=()=>{if(!navigator.geolocation)return say('This browser cannot share your location.',true);say('Finding where you are');navigator.geolocation.getCurrentPosition(g=>{const q='My location';$('from').value=q;chosen.from={at:[g.coords.longitude,g.coords.latitude],q,name:q};$('from-o').hidden=true;say('');stale()},()=>say('Your location is not available. Check that location is allowed for this page.',true),{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
 
 drawH();showLive();refreshView();loadTfl();if(key)connect(key);setInterval(()=>{if(!document.hidden)loadTfl()},3e5);
-window.__lorry={map,NAV,onFix,snap,prepare,pointAt,overlap,INC,routeBoxes,area,incidentOn,onRoute,indexLine,decode,BRIDGES,PLACES,get routes(){return routes},data};
+window.__lorry={map,VOICE,human,speak,NAV,onFix,snap,prepare,pointAt,overlap,INC,routeBoxes,area,incidentOn,onRoute,indexLine,decode,BRIDGES,PLACES,get routes(){return routes},data};
 }
 </script>
 </body></html>
