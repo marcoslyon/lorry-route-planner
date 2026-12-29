@@ -82,7 +82,7 @@ summary{cursor:pointer;font-weight:700;padding:11px 0}
 .nav #nav-notes{display:grid;gap:6px;position:absolute;left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 136px);z-index:2;justify-items:start}
 #nav-notes>div{background:var(--amber);color:var(--ink);font-weight:700;font-size:17px;padding:8px 12px;border-radius:8px;box-shadow:0 1px 5px #0005}#nav-notes>.bad{background:var(--red);color:#fff}#nav-notes>#nav-prev{background:#fff;font-size:14px;padding:5px 10px}#nav-notes>[hidden]{display:none}
 .nav #nav-speed{display:grid;place-content:center;text-align:center;position:absolute;left:12px;bottom:calc(120px + env(safe-area-inset-bottom,0px));width:76px;height:76px;border-radius:50%;background:#fff;border:4px solid var(--ink);z-index:2;line-height:1}#nav-speed b{font-size:27px}#nav-speed span{font-size:13px}
-.nav #nav-centre:not([hidden]){display:block;position:absolute;right:12px;bottom:calc(130px + env(safe-area-inset-bottom,0px));z-index:2;min-height:56px}
+.nav #nav-centre:not([hidden]){display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;padding:0 18px;background:#00539f;color:#fff;border:3px solid #fff;border-radius:28px;box-shadow:0 2px 8px #0005;position:absolute;right:12px;bottom:calc(130px + env(safe-area-inset-bottom,0px));z-index:2;min-height:56px}
 .nav #nav-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:8px;align-items:center;position:absolute;left:0;right:0;bottom:0;height:calc(84px + env(safe-area-inset-bottom,0px));padding:0 12px env(safe-area-inset-bottom,0px);background:#fff;z-index:3;border-top:1px solid var(--line)}
 #nav-bar b{display:block;font-size:20px;line-height:1.15;white-space:nowrap}#nav-bar span{font-size:14px;color:var(--grey)}#nav-bar button{min-height:56px;padding:0 12px}#nav-end{background:var(--red);border-color:var(--red);color:#fff}
 .lorry{width:56px;height:56px;pointer-events:none}
@@ -95,7 +95,7 @@ header,form,section,#status{padding-left:max(16px,env(safe-area-inset-left));pad
 <div id="mapbox"><div id="map" aria-label="Map"></div><div id="banner">Test version. Always follow road signs. Pins with a dashed edge are made-up samples.</div><div id="zoomhint" role="status"></div><button type="button" id="big">Bigger map</button>
 <div id="nav-top"><span id="nav-icon"></span><div><div id="nav-dist"></div><div id="nav-text"></div></div></div>
 <div id="nav-notes"><div id="nav-strip" role="status" hidden></div><div id="nav-warn" hidden></div><div id="nav-prev" hidden>Preview, not your real position</div></div>
-<div id="nav-speed"><b>0</b><span>mph</span></div><button type="button" id="nav-centre" hidden>Re-centre</button>
+<div id="nav-speed"><b>0</b><span>mph</span></div><button type="button" id="nav-centre" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 21 22l-9-5-9 5z" fill="currentColor"/></svg>Recentre</button>
 <div id="nav-bar"><div><b id="nav-eta"></b><span>arrive</span></div><div><b id="nav-time"></b><span>to go</span></div><div><b id="nav-left"></b><span>left</span></div><button type="button" id="nav-mute">Mute</button><button type="button" id="nav-end">End</button></div></div>
 <div id="panel">
 <header><div><h1>Lorry route planner</h1><p>UK routes for your lorry's height, fastest first.</p></div></header>
@@ -476,13 +476,16 @@ $('form').onsubmit=e=>{e.preventDefault();find()};
 const dur=s=>{const m=Math.round(s/60);return Math.floor(m/60)+' h '+m%60+' min'};
 /* ---------- speech ---------- */
 const canSpeak='speechSynthesis'in window;let step=-1,playing=false,utter=null;
+/* The most natural British voice this device offers. */
+function bestVoice(){const rank=v=>(/premium|natural|neural/i.test(v.name+v.voiceURI)?8:/enhanced|google/i.test(v.name+v.voiceURI)?6:/siri/i.test(v.name+v.voiceURI)?5:0)-(/eloquence|espeak/i.test(v.voiceURI+v.name)||/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name)?4:0)+(v.default?.5:0);
+  return speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-')==='en-GB').sort((a,b)=>rank(b)-rank(a))[0]}
 function hush(){step=-1;playing=false;utter=null;if(canSpeak)speechSynthesis.cancel()}
 const spoken=t=>t.replace(/\bA(\d+)\(M\)/g,'A $1 M').replace(/\b([AMB])(\d+)/g,'$1 $2');
 function speakStep(r,n,go){
   step=Math.max(0,Math.min(r.steps.length-1,n));playing=go;speechSynthesis.cancel();
   const warn=step===0&&r.hits.length?'Warning. This route has a height limit of '+Math.floor(r.hits[0].h*100+1e-6)/100+' metres. Do not use it. ':'';
   const u=utter=new SpeechSynthesisUtterance(warn+spoken(r.steps[step].say));u.lang='en-GB';
-  const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-GB');if(v)u.voice=v;
+  const v=bestVoice();if(v)u.voice=v;
   u.onend=()=>{if(utter!==u)return;if(playing&&step<r.steps.length-1)speakStep(r,step+1,true);else{playing=false;voiceDraw(r)}};
   u.onerror=()=>{if(utter===u){playing=false;voiceDraw(r)}};
   speechSynthesis.speak(u);voiceDraw(r);
@@ -574,7 +577,7 @@ function timeAt(r,m){const T=r.times;for(let i=1;i<T.length;i++)if(m<=T[i][0]){c
 /* One voice at a time. A turn that is due now cuts off anything less urgent. */
 function talk(t,urgent){
   NAV.lastSaid=t;NAV.log?.push(t);if(!canSpeak||NAV.muted)return;
-  const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-GB');if(v)u.voice=v;NAV.u=u;speechSynthesis.speak(u)};
+  const go=()=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const v=bestVoice();if(v)u.voice=v;NAV.u=u;speechSynthesis.speak(u)};
   if(urgent&&speechSynthesis.speaking){speechSynthesis.cancel();setTimeout(go,80)}else go();
 }
 async function stayAwake(){try{if(NAV.on&&!document.hidden)NAV.lock=await navigator.wakeLock?.request('screen')}catch{NAV.lock=null}}
@@ -583,7 +586,7 @@ document.addEventListener('visibilitychange',()=>{if(NAV.on&&!document.hidden){s
 function startNav(r,preview){
   if(NAV.on)return;hush();
   if(!preview&&!navigator.geolocation){say('This browser cannot share your location.',true);return}
-  const n=NAV;Object.assign(n,{on:true,preview,r:prepare(r),at:null,off:0,wrong:0,speed:0,follow:true,busy:false,lastPlan:Date.now(),lastFix:Date.now(),tries:0,drawAt:null,shown:null,fix:null,arrived:false,incN:0,session:(n.session||0)+1});
+  const n=NAV;Object.assign(n,{on:true,preview,r:prepare(r),at:null,off:0,wrong:0,speed:0,follow:true,hold:false,z:null,busy:false,lastPlan:Date.now(),lastFix:Date.now(),tries:0,drawAt:null,shown:null,fix:null,arrived:false,incN:0,session:(n.session||0)+1});
   n.r.turns.forEach(t=>t.told={});n.r.alerts.forEach(a=>a.told=false);
   n.dest={...chosen.to,at:chosen.to.at};
   document.body.classList.add('nav');document.body.classList.remove('bigmap');$('big').textContent='Bigger map';
@@ -667,7 +670,7 @@ function frame(){
   if(!n.shown||dist(n.shown.p,g.p)>600)n.shown={p:g.p,b:g.b};
   else{n.shown.p=[n.shown.p[0]+(g.p[0]-n.shown.p[0])*k,n.shown.p[1]+(g.p[1]-n.shown.p[1])*k];n.shown.b=(n.shown.b+turnBy(n.shown.b,g.b)*k+360)%360}
   n.mark?.setLngLat(n.shown.p).setRotation(n.shown.b);
-  if(n.follow){const h=map.getContainer().clientHeight,z=n.near<250?17:n.speed>20?15.2:16.2;n.z=(n.z||16)+(z-(n.z||16))*k*.5;map.jumpTo({center:n.shown.p,bearing:n.shown.b,pitch:52,zoom:n.z,padding:{top:h*.42,bottom:0,left:0,right:0}})}
+  if(n.follow&&!n.hold){const h=map.getContainer().clientHeight,z=n.near<250?17:n.speed>20?15.2:16.2;n.z=(n.z||16)+(z-(n.z||16))*k*(Math.abs(z-n.z)>1.5?1.2:.5);map.jumpTo({center:n.shown.p,bearing:n.shown.b,pitch:52,zoom:n.z,padding:{top:h*.42,bottom:0,left:0,right:0}})}
 }
 /* The share of route b that runs along route a. */
 function overlap(a,b){let n=0,h=0;const s=Math.max(1,Math.floor(b.line.length/200));for(let i=0;i<b.line.length;i+=s){n++;if(a.near(b.line[i]).some(x=>x.d<30))h++}return h/n}
@@ -697,13 +700,22 @@ async function aheadIncidents(r,id){try{const b=routeBoxes(r.line)[0];await load
 
 $('nav-end').onclick=stopNav;
 $('nav-mute').onclick=()=>{NAV.muted=!NAV.muted;store.set('lorry.muted',NAV.muted?'1':'0');$('nav-mute').textContent=NAV.muted?'Sound on':'Mute';if(NAV.muted&&canSpeak)speechSynthesis.cancel();else talk('Sound on.')};
-$('nav-centre').onclick=()=>{NAV.follow=true;banner()};
-let backT;map?.on('dragstart',()=>{if(!NAV.on)return;NAV.follow=false;banner()});
-map?.on('dragend',()=>{clearTimeout(backT);backT=setTimeout(()=>{if(NAV.on){NAV.follow=true;banner()}},8000)});
+$('nav-centre').onclick=()=>{const n=NAV;n.follow=true;n.hold=false;n.z=map?.getZoom();banner()};
+/* Dragging, pinching or double tapping hands the map to the driver until they press Re-centre.
+   Touching it stops the follow camera at once, because that camera would cancel the pinch. */
+const free=()=>{if(NAV.on&&NAV.follow){NAV.follow=false;banner()}};
+if(map){
+  const box=map.getCanvasContainer();let from=null;
+  box.addEventListener('touchstart',e=>{if(!NAV.on)return;NAV.hold=true;from=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;if(e.touches.length>1)free()},{capture:true,passive:true});
+  box.addEventListener('touchmove',e=>{if(!NAV.on||!NAV.follow)return;const t=e.touches[0];if(e.touches.length>1||from&&Math.hypot(t.clientX-from[0],t.clientY-from[1])>6)free()},{capture:true,passive:true});
+  for(const k of['touchend','touchcancel'])box.addEventListener(k,e=>{if(!e.touches.length)NAV.hold=false},{capture:true,passive:true});
+  box.addEventListener('wheel',free,{capture:true,passive:true});
+  map.on('dragstart',free);map.on('zoomstart',e=>{if(e.originalEvent)free()});
+}
 $('loc').onclick=()=>{if(!navigator.geolocation)return say('This browser cannot share your location.',true);say('Finding where you are');navigator.geolocation.getCurrentPosition(g=>{const q='My location';$('from').value=q;chosen.from={at:[g.coords.longitude,g.coords.latitude],q,name:q};$('from-o').hidden=true;say('');stale()},()=>say('Your location is not available. Check that location is allowed for this page.',true),{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
 
 drawH();showLive();refreshView();loadTfl();if(key)connect(key);setInterval(()=>{if(!document.hidden)loadTfl()},3e5);
-window.__lorry={NAV,onFix,snap,prepare,pointAt,overlap,INC,routeBoxes,area,incidentOn,onRoute,indexLine,decode,BRIDGES,PLACES,get routes(){return routes},data};
+window.__lorry={map,NAV,onFix,snap,prepare,pointAt,overlap,INC,routeBoxes,area,incidentOn,onRoute,indexLine,decode,BRIDGES,PLACES,get routes(){return routes},data};
 }
 </script>
 </body></html>
