@@ -22,7 +22,8 @@ jobs:
       - if: always()
         run: sh publish-result.sh android out/lorry-test.apk
   ios:
-    runs-on: macos-26-intel
+    strategy: {fail-fast: false, matrix: {mac: [macos-26-intel, macos-26, xcode-27]}} # several kinds, because GitHub often has no free Mac
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

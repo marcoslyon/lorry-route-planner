@@ -15,6 +15,8 @@ else
   I=ios/App/App/Info.plist; B=/usr/libexec/PlistBuddy
   $B -c "Add :NSLocationWhenInUseUsageDescription string 'Your location is used to guide you along your route.'" $I
   $B -c "Add :NSLocationAlwaysAndWhenInUseUsageDescription string 'Your location is used to keep guiding you while the phone is locked.'" $I
+  $B -c "Add :NSMicrophoneUsageDescription string 'The microphone is used when you speak to the helper.'" $I
+  $B -c "Add :NSSpeechRecognitionUsageDescription string 'Your speech is turned into text so the helper can answer you.'" $I
   $B -c "Add :UIBackgroundModes array" -c "Add :UIBackgroundModes:0 string location" -c "Add :UIBackgroundModes:1 string audio" $I
   cp www/app/icon-1024.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
 fi
