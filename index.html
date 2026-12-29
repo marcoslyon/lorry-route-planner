@@ -94,7 +94,7 @@ summary{cursor:pointer;font-weight:700;color:var(--blue);padding:12px 0;list-sty
 .pin.sample{outline:2px dashed #14181c;outline-offset:2px;box-shadow:none}
 .far .pin:not(.bridge):not(.end){width:22px;height:22px;font-size:11px;border-width:1.5px;border-radius:5px}.pin.closed,.pin.crash,.pin.jam{z-index:1}.pin.bridge,.pin.end{z-index:2}
 .nav #nav-next:not([hidden]){display:flex;align-items:center;gap:6px;position:absolute;left:8px;right:8px;bottom:calc(92px + env(safe-area-inset-bottom,0px));height:56px;min-height:0;padding:0 14px;background:#fff;color:var(--ink);border:0;border-radius:14px;box-shadow:0 2px 10px #0004;z-index:3;font-size:17px;font-weight:700;justify-content:space-between}
-#nav-next span{display:flex;align-items:center;gap:7px;white-space:nowrap}#nav-next .pin,.ahead .pin{font-style:normal;box-shadow:none;flex:none}#nav-next u{text-decoration:none;color:var(--grey);padding-left:8px;border-left:1px solid var(--line)}
+#nav-next span{display:flex;align-items:center;gap:7px;white-space:nowrap}#nav-next .pin,.ahead .pin{font-style:normal;box-shadow:none;flex:none}#nav-next u{text-decoration:none;color:var(--grey);padding-left:8px;border-left:1px solid var(--line)}#nav-next u:first-child{border:0;padding:0}
 .pin.bridge{flex:none}#nav-next .pin.bridge{width:36px;height:36px;font-size:11px}
 .nav #nav-list:not([hidden]){display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;position:absolute;inset:max(8px,env(safe-area-inset-top)) 8px calc(92px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 24px #0006;z-index:5}
 .nl-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.nl-top h2{margin:0;font-size:22px}.nl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nl-tabs button{font-size:16px;padding:0 8px}.nl-tabs [aria-pressed=true]{background:var(--ink);color:#fff}#nl-body{overflow:auto}
@@ -240,6 +240,8 @@ const API={geo:'https://nominatim.openstreetmap.org/search',route:'https://valha
 const TT='https://api.tomtom.com';
 /* Inside the iPhone and Android apps these reach the phone's own location and screen controls. On the web there are none. */
 const PHONE=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins:null;
+/* The phone shell gives the watcher's id straight back, not as a promise. */
+const watchSpot=async(o,f)=>PHONE.BackgroundGeolocation.addWatcher(o,f);
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 
@@ -739,7 +741,7 @@ addEventListener('resize',()=>{if(!PANEL.classList.contains('drag'))sheet(snapNo
 
 /* Where the driver is. */
 const phoneSpot=()=>new Promise((ok,no)=>{let id,done;const end=(f,x)=>{if(done)return;done=1;clearTimeout(t);f(x);if(id)PHONE.BackgroundGeolocation.removeWatcher({id})},t=setTimeout(()=>end(no,new Error('slow')),20000);
-  PHONE.BackgroundGeolocation.addWatcher({requestPermissions:true,stale:true,distanceFilter:0},(g,e)=>g?end(ok,{coords:g}):end(no,e)).then(i=>{id=i;if(done)PHONE.BackgroundGeolocation.removeWatcher({id})},e=>end(no,e))});
+  watchSpot({requestPermissions:true,stale:true,distanceFilter:0},(g,e)=>g?end(ok,{coords:g}):end(no,e)).then(i=>{id=i;if(done)PHONE.BackgroundGeolocation.removeWatcher({id})},e=>end(no,e))});
 const locate=()=>new Promise((ok,no)=>PHONE?phoneSpot().then(g=>{const p=[g.coords.longitude,g.coords.latitude];showMe(p);$('from').value=HERE;$('from-o').hidden=true;ok({at:p,q:HERE,name:HERE})},no):navigator.geolocation?navigator.geolocation.getCurrentPosition(g=>{const p=[g.coords.longitude,g.coords.latitude];showMe(p);$('from').value=HERE;$('from-o').hidden=true;ok({at:p,q:HERE,name:HERE})},no,{enableHighAccuracy:true,timeout:15000,maximumAge:15000}):no(new Error('none')));
 let me;function showMe(p){if(!map)return;me??=new maplibregl.Marker({element:el('div','me')});me.setLngLat(p).addTo(map)}
 const noLoc=()=>hint('Your location is not available. Allow location for this app.');
@@ -839,7 +841,7 @@ function startNav(r,preview){
   me?.remove();foldCredits();drawRoutes();draw();banner();
   if(preview){let m=0,t=performance.now();const s=n.session;n.timer=setInterval(()=>{if(!n.on||n.session!==s)return;const now=performance.now(),v=n.near<350?18:n.near<900?45:130;m=Math.min(n.r.len,(n.at??0)+v*(now-t)/1000);t=now;const q=pointAt(n.r,m);onFix({p:q.p,h:q.b,v:n.near<350?13:24,acc:5})},500)}
   else{const off=t=>{stopNav();tab('drive');say(t,true)};
-    if(PHONE){const s=n.session;PHONE.BackgroundGeolocation.addWatcher({backgroundTitle:'Navigating',backgroundMessage:'Guiding you to '+$('to').value,requestPermissions:true,stale:false,distanceFilter:0},(g,e)=>{if(!n.on||n.session!==s)return;if(e){if(e.code==='NOT_AUTHORIZED')off('Location is turned off for this app. Turn it on in your phone settings.');else strip('Waiting for GPS');return}onFix({p:[g.longitude,g.latitude],h:g.bearing,v:g.speed,acc:g.accuracy})})
+    if(PHONE){const s=n.session;watchSpot({backgroundTitle:'Navigating',backgroundMessage:'Guiding you to '+$('to').value,requestPermissions:true,stale:false,distanceFilter:0},(g,e)=>{if(!n.on||n.session!==s)return;if(e){if(e.code==='NOT_AUTHORIZED')off('Location is turned off for this app. Turn it on in your phone settings.');else strip('Waiting for GPS');return}onFix({p:[g.longitude,g.latitude],h:g.bearing,v:g.speed,acc:g.accuracy})})
       .then(id=>{if(n.on&&n.session===s)n.watchId=id;else PHONE.BackgroundGeolocation.removeWatcher({id})},()=>off('Location is not available on this phone.'))}
     else n.watch=navigator.geolocation.watchPosition(g=>{const c=g.coords;onFix({p:[c.longitude,c.latitude],h:c.heading,v:c.speed,acc:c.accuracy})},e=>{if(e.code===1)off('Location is turned off for this page. On iPhone: Settings, Privacy & Security, Location Services, Safari Websites, then choose While Using the App.');else strip('Waiting for GPS')},{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
     n.timer=setInterval(()=>{if(Date.now()-n.lastFix>12000&&!document.hidden)strip('Waiting for GPS')},4000)}
@@ -950,7 +952,7 @@ const ahead=()=>along(NAV.r).filter(k=>k.at>(NAV.at??0)-50);
 function nextUp(){
   const l=ahead(),at=NAV.at??0,pick=[l.find(k=>!isStop(k)&&k.kind!=='future'),l.find(k=>k.kind==='park'),l.find(k=>k.kind==='serv'&&!/service station/i.test(k.title))].filter(Boolean),key=pick.map(k=>k.id+metresText(k.at-at)).join();
   $('nav-next').hidden=NAV.arrived||!l.length;if(key===NAV.nextKey)return;NAV.nextKey=key;
-  $('nav-next').replaceChildren(...pick.map(k=>{const s=el('span');s.append(el('i','pin '+k.kind,k.g||G[k.kind]),metresText(Math.max(0,k.at-at)).replace(/ miles?$/,' mi').replace(' yards',' yd'));return s}),el('u','','All'));
+  $('nav-next').replaceChildren(...pick.map(k=>{const s=el('span');s.append(el('i','pin '+k.kind,k.g||G[k.kind]),metresText(Math.max(0,k.at-at)).replace(/ miles?$/,' mi').replace(' yards',' yd'));return s}),el('u','',pick.length?'All':'See what is ahead on your route'));
   $('nav-next').setAttribute('aria-label','Coming up: '+pick.map(k=>k.title+' in '+metresText(Math.max(0,k.at-at))).join(', ')+'. Show all');
 }
 function showAhead(t){
