@@ -904,7 +904,7 @@ const hello=(r,preview)=>(preview?'Preview. ':'')+'Starting route to '+$('to').v
 function startNav(r,preview){
   if(NAV.on)return;unlock();hush();
   if(!preview&&!PHONE&&!navigator.geolocation){say('This browser cannot share your location.',true);return}
-  const n=NAV;Object.assign(n,{on:true,preview,r:prepare(r),at:null,off:0,wrong:0,speed:0,follow:true,hold:false,z:null,busy:false,lastPlan:Date.now(),lastFix:Date.now(),tries:0,drawAt:null,shown:null,fix:null,arrived:false,incN:0,liveAt:Date.now(),stripTill:0,news:new Set(),session:(n.session||0)+1});
+  const n=NAV;Object.assign(n,{on:true,preview,r:prepare(r),at:null,off:0,wrong:0,speed:0,follow:true,hold:false,z:null,busy:false,lastPlan:Date.now(),lastFix:Date.now(),tries:0,drawAt:null,shown:null,fix:null,arrived:false,incN:0,liveAt:Date.now(),stripTill:0,offAt:null,news:new Set(),session:(n.session||0)+1});
   n.r.turns.forEach(t=>t.told={});n.r.alerts.forEach(a=>a.told=false);
   n.dest={...chosen.to,at:chosen.to.at};
   document.body.classList.add('nav');
@@ -946,10 +946,11 @@ function onFix(f){
   const against=moving&&head!=null&&Math.abs(turnBy(s.b,head))>120;
   if(s.d>limit||against){
     n.off++;n.target={p:f.p,b:head??s.b};
-    if(n.off>=3||s.d>400)replan('off')
+    // A parked lorry, or one in a yard away from the road, keeps the route it was just given.
+    if((n.off>=3||s.d>400)&&(!n.offAt||dist(n.offAt,f.p)>80))replan('off')
     banner();return;
   }
-  n.off=0;n.at=s.at;n.target={p:s.p,b:s.b};
+  n.off=0;n.offAt=null;n.at=s.at;n.target={p:s.p,b:s.b};
   if(!n.busy){n.tries=0;n.noWay=false;if(Date.now()>n.stripTill)strip('')}
   guide();
   if(key&&!n.preview&&Date.now()-n.lastPlan>3e5)replan('traffic');
@@ -981,7 +982,8 @@ function guide(){
 }
 function banner(){
   const n=NAV,r=n.r,at=n.at??0,t=n.next||r.turns.find(x=>x.at>at+8),left=Math.max(0,r.len-at),secs=Math.max(0,r.time-timeAt(r,at));
-  if(n.off>=3||n.busy==='off'){$('nav-icon').innerHTML=icon('uturn');$('nav-dist').textContent='Off route';$('nav-text').textContent=n.noWay?'No clear route found for your height. Stop somewhere safe.':'Finding a new route. Keep following road signs.'}
+  if(n.offAt&&n.off&&n.busy!=='off'){$('nav-icon').innerHTML=icon('straight');$('nav-dist').textContent=metresText(dist(n.fix.p,r.line[0]));$('nav-text').textContent='Join the route on the map'}
+  else if(n.off>=3||n.busy==='off'){$('nav-icon').innerHTML=icon('uturn');$('nav-dist').textContent='Off route';$('nav-text').textContent=n.noWay?'No clear route found for your height. Stop somewhere safe.':'Finding a new route. Keep following road signs.'}
   else if(n.arrived){$('nav-icon').innerHTML=icon('arrive');$('nav-dist').textContent='Arrived';$('nav-text').textContent=$('to').value}
   else if(t){$('nav-icon').innerHTML=icon(t.kind);$('nav-dist').textContent=metresText(t.at-at);$('nav-text').textContent=clean(t.text).replace(/(\w)\/(?=\w)/g,'$1, ')}
   $('nav-eta').textContent=new Date(Date.now()+secs*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -1012,7 +1014,7 @@ async function replan(why){
     if(l.some(r=>r.live))n.liveAt=Date.now();
     const okd=l.filter(r=>!r.hits.some(h=>h.h<=H));
     if(!okd.length){n.noWay=why==='off';strip('No way round a low bridge was found. Stop somewhere safe and check your route.',true);if(!n.warned||Date.now()-n.warned>6e4){n.warned=Date.now();talk('Warning. I cannot find a route from here without a low bridge. Stop somewhere safe and check.',true,true)}return}
-    n.noWay=false;let r=okd[0];
+    n.noWay=false;n.offAt=why==='off'?n.fix.p:null;let r=okd[0];
     if(why==='traffic'){ // stay on this road unless another is clearly quicker
       const old=n.r,same=okd.find(x=>overlap(old,x)>.95);
       if(same&&same.time<=r.time+120)r=same;
