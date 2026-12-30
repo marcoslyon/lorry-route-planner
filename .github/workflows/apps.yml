@@ -24,7 +24,7 @@ jobs:
   ios:
     strategy: {fail-fast: false, matrix: {mac: [macos-26-intel, macos-26, xcode-27]}} # several kinds, because GitHub often has no free Mac
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,7 +33,7 @@ jobs:
       - run: |
           cd ios/App && xcodebuild -version && xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath /tmp/dev CODE_SIGNING_ALLOWED=NO -quiet build
           mkdir -p /tmp/ipa/Payload $GITHUB_WORKSPACE/out && cp -r /tmp/dev/Build/Products/Release-iphoneos/App.app /tmp/ipa/Payload/ && cd /tmp/ipa && zip -qr $GITHUB_WORKSPACE/out/lorry-test-unsigned.ipa Payload
-      - run: rm -rf ios build-www && mv capacitor.config.json.bak capacitor.config.json && sh prepare.sh ios test && cd ios/App && xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath /tmp/sim CODE_SIGNING_ALLOWED=NO -quiet build
+      - run: rm -rf ios build-www && mv capacitor.config.json.bak capacitor.config.json && sh prepare.sh ios test && cd ios/App && xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -derivedDataPath /tmp/sim CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO -quiet build
       - run: sh check-ios.sh
       - if: always()
         run: sh publish-result.sh ios out/lorry-test-unsigned.ipa
