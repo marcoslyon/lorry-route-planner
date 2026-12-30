@@ -1,20 +1,23 @@
 /* Turns text into speech on the device. Nothing typed or spoken is sent anywhere. */
 const FILES='lorry-voice-1',DIP=/a[ɪʊ]|ɔɪ|eɪ|oʊ|./gsu;
 let ready,map;
+/* The phone apps carry these files, so they need no second copy in the browser's store. */
+const BUILTIN=!/^https?:$/.test(self.location.protocol)||self.location.hostname==='localhost';
+const stage=s=>postMessage({stage:s});
 /* Downloads once, then keeps the file in the browser's own store. */
 async function grab(name,size,tick){
-  const url=new URL(name,self.location).href;let c=null;try{c=await caches.open(FILES);const hit=await c.match(url);if(hit){tick(size);return await hit.arrayBuffer()}}catch{}
+  const url=new URL(name,self.location).href;let c=null;if(!BUILTIN)try{c=await caches.open(FILES);const hit=await c.match(url);if(hit){tick(size);return await hit.arrayBuffer()}}catch{}
   const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
   const parts=[],rd=r.body.getReader();let n=0;for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;tick(Math.min(n,size))}
   const b=new Blob(parts);if(c)await c.put(url,new Response(b)).catch(()=>{});return b.arrayBuffer();
 }
 async function load(sizes){
-  importScripts('ort.wasm.min.js','phonemizer.js');
+  stage('scripts');importScripts('ort.wasm.min.js','phonemizer.js');stage('files');
   const got={},total=sizes.model+sizes.wasm;let last=-1;const tick=k=>n=>{got[k]=n;const p=Math.floor(((got.a||0)+(got.b||0))/total*100);if(p!==last){last=p;postMessage({progress:p})}};
   const[model,wasm,ids]=await Promise.all([grab('cori.onnx',sizes.model,tick('a')),grab('ort-wasm-simd.wasm',sizes.wasm,tick('b')),grab('ids.json',0,()=>{})]);
   map=JSON.parse(new TextDecoder().decode(ids));
   ort.env.wasm.numThreads=1;ort.env.wasm.wasmBinary=wasm;ort.env.logLevel='error';
-  const s=await ort.InferenceSession.create(model,{executionProviders:['wasm']});await phonemize('ready','en-gb-x-rp');return s;
+  stage('model');const s=await ort.InferenceSession.create(model,{executionProviders:['wasm']});stage('sounds');await phonemize('ready','en-gb-x-rp');return s;
 }
 async function ids(sentence){
   let ph='';
