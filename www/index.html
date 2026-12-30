@@ -618,7 +618,7 @@ function loadVoice(){
   try{v.worker=new Worker('voice/worker.js')}catch{fail();return}
   v.worker.onerror=fail;
   v.worker.onmessage=({data:d})=>{
-    if(d.progress!=null){v.pct=d.progress;voiceShow()}else if(d.ready){v.state='ready';voiceShow();greet()}else if(d.failed)fail();
+    if(d.stage){v.stage=d.stage;v.stageAt=Date.now()}else if(d.progress!=null){v.pct=d.progress;voiceShow()}else if(d.ready){v.state='ready';voiceShow();greet()}else if(d.failed)fail();
     else{const j=v.jobs.get(d.id);v.jobs.delete(d.id);if(!j)return;if(d.audio){v.log.push([j.text,d.audio.length/22050,d.ms]);if(v.log.length>200)v.log.shift();j.ok(d.audio)}else{v.made.delete(j.text);j.no()}}
   };
   v.worker.postMessage({load:SIZES});
@@ -911,7 +911,8 @@ function startNav(r,preview){
   const tr=traffic();if(tr!=='on')strip(tr==='off'?'Live traffic is off. Closures and crashes may be missing.':'Live traffic is not loading. Closures and crashes may be missing.');n.stripTill=tr==='on'?0:Date.now()+15000;
   for(const k of r.inc||[])n.news.add(newsKey(k));
   talk(hello(r,preview)+(tr==='on'?'':' Live traffic is off, so watch for closures and crashes.'),true);for(const t of['Finding a new route.','New route found.','Warning. I cannot find a route from here without a low bridge. Stop somewhere safe and check.'])warm(t);
-  document.documentElement.requestFullscreen?.().catch(()=>{});stayAwake();
+  if(!PHONE)document.documentElement.requestFullscreen?.().catch(()=>{}); // the phone apps already fill the screen, and asking closes the iPhone one
+  stayAwake();
   if(map){map.resize();map.dragRotate.disable()}
   if(!n.arrow){const e=el('div','lorry');e.innerHTML='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fff" stroke="#14212b" stroke-width="3"/><path d="M24 7 37 37l-13-7-13 7z" fill="#14212b"/></svg>';n.arrow=e}
   if(map)n.mark=new maplibregl.Marker({element:n.arrow,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat(r.line[0]).addTo(map);
