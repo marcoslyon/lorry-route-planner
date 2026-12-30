@@ -3,6 +3,8 @@ const FILES='lorry-voice-1',DIP=/a[ɪʊ]|ɔɪ|eɪ|oʊ|./gsu;
 let ready,map;
 /* The phone apps carry these files, so they need no second copy in the browser's store. */
 const BUILTIN=!/^https?:$/.test(self.location.protocol)||self.location.hostname==='localhost';
+/* Many iPhones cannot loop over a stream yet, and the part that works out word sounds needs it. */
+if(self.ReadableStream&&!ReadableStream.prototype[Symbol.asyncIterator])ReadableStream.prototype[Symbol.asyncIterator]=async function*(){const r=this.getReader();try{for(;;){const{done,value}=await r.read();if(done)return;yield value}}finally{r.releaseLock()}};
 const stage=s=>postMessage({stage:s});
 /* Downloads once, then keeps the file in the browser's own store. */
 async function grab(name,size,tick){
