@@ -1,5 +1,5 @@
 /* Lets the page open with no signal. The newest page always wins when there is internet. */
-const C='tallroute-1',own=u=>u.origin===location.origin&&!/\/voice\//.test(u.pathname);
+const C='tallroute-1',own=u=>u.origin===location.origin&&!/\/(voice|site)\//.test(u.pathname);
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.add(new Request('./',{cache:'reload'}))).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('tallroute-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
