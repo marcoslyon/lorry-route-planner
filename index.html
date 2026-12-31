@@ -539,7 +539,7 @@ async function connect(k){
 
 /* ---------- map ---------- */
 const SRC={};
-const NOTE={cams:['Speed cameras and mobile vans','Fixed cameras come from OpenStreetMap, saved on 31 December 2026. Mobile vans are driver reports and clear themselves after 2 hours. Alerts are off in France, Monaco, Germany, Switzerland, Liechtenstein, Slovakia, Bosnia and Herzegovina, North Macedonia, Cyprus and Turkey, where the law bans or limits them, or is not clear.'],reports:['Driver reports','Sent by Tallroute drivers and kept on our server with the place, the time and a scrambled number for your app, so one phone counts once. No names, and no record of your trips. Hazards clear themselves after a few hours or days if nobody confirms them.'],hours:['Drivers’ hours','GOV.UK rules: 45 minutes of break after 4.5 hours of driving, and 9 hours a day, or 10 twice a week. Your driving time stays on this device.'],hard:['Difficult roads and lorry park details','OpenStreetMap. Not every narrow, steep or restricted road is recorded, and prices or security may be out of date.'],bridge:['Low bridges and height limits','OpenStreetMap, real map data saved on '+DATE+'. Volunteers add it, so some limits are missing.'],
+const NOTE={cams:['Speed cameras and mobile vans','Fixed cameras come from OpenStreetMap, saved on 31 December 2026. Mobile vans are driver reports and clear themselves after 2 hours. Alerts are on only where we found they are clearly allowed: the UK, Belgium, the Netherlands, Luxembourg, Spain, Finland, Sweden, Czechia and Poland. Van reports are off in Spain too. Everything else in the app works in every country.'],reports:['Driver reports','Sent by Tallroute drivers and kept on our server with the place, the time and a scrambled number for your app, so one phone counts once. No names, and no record of your trips. Hazards clear themselves after a few hours or days if nobody confirms them.'],hours:['Drivers’ hours','GOV.UK rules: 45 minutes of break after 4.5 hours of driving, and 9 hours a day, or 10 twice a week. Your driving time stays on this device.'],hard:['Difficult roads and lorry park details','OpenStreetMap. Not every narrow, steep or restricted road is recorded, and prices or security may be out of date.'],bridge:['Low bridges and height limits','OpenStreetMap, real map data saved on '+DATE+'. Volunteers add it, so some limits are missing.'],
  place:['Lorry parks and services','OpenStreetMap, real map data saved on '+DATE+'.'],tfl:['London incidents and roadworks','Transport for London, live.'],
  route:['Routes','Valhalla truck routing on OpenStreetMap, using your height, width, length and weight.'],
  live:['Traffic, crashes and closures across Europe',SERVER?'TomTom, through the Tallroute server. Your start, destination and position while driving are sent to get live routes. The server does not save them.':'TomTom.'],
@@ -1092,8 +1092,12 @@ function border(p){
   talk('You are now in '+landName(c)+'.'+(!!LANDS[old]?.left!==!!LANDS[c]?.left?' Drive on the '+side+'.':'')+(units==='auto'&&!!LANDS[old]?.mi!==!!LANDS[c]?.mi?' Speeds and distances are now in '+(km()?'kilometres':'miles')+'.':'')+(BARE.has(c)?' Low bridges here are not in the app yet, so watch the height signs.':''));NAV.nextKey='';
 }
 
-/* Where speed camera warnings are banned, limited or unclear. Checked in December 2026. */
-const CAMOFF={DE:'German law bans using speed camera warnings while driving, so they are off there.',FR:'French law bans showing where speed cameras are, so camera alerts are off there.',CH:'Swiss law bans all speed camera warnings, so they are off there.',...Object.fromEntries(['MC','LI','CY','MK','TR','BA','SK'].map(c=>[c,'Speed camera alerts are off in '+landName(c)+', because the law there bans them or is not clear.']))};
+/* Camera alerts are on only in countries where a source clearly says they are allowed and none we trust says otherwise (Marcos, 31 December 2026). Everywhere else they are off.
+   Sources and reasons: project memory, speed-cameras.md. lands.mjs reads CAMON from this file, so no other country gets a camera file. */
+const CAMON=new Set(['GB','BE','NL','LU','ES','FI','SE','CZ','PL']);
+const CAMOFF=Object.fromEntries(Object.keys(LANDS).filter(c=>!CAMON.has(c)).map(c=>[c,'Speed camera and speed van alerts are off in '+landName(c)+', because the law there bans or limits them, or is not clear.']));
+/* Reports of mobile speed vans can be off where fixed cameras are allowed. */
+const VANOFF={...CAMOFF,ES:'Speed van reports are off in Spain, because the law on them is not clear. Fixed cameras still show.'};
 /* ---------- map data for each country, loaded when it is needed ---------- */
 const BARE=new Set([...Object.keys(LANDS).filter(c=>c!=='GB'&&c!=='IM'),...Object.keys(OTHER)]),LOADED={};
 function loadLand(c){
@@ -1164,7 +1168,7 @@ function landNotes(r){
 function landFacts(r){
   return abroad(r).filter(c=>LANDS[c]).map(c=>{const L=LANDS[c],d=fold('world',cap1(L.n)+': rules for lorries'),s=d.querySelector('summary');s.classList.add('b');
     s.querySelector('span').append(el('small','',(L.left?'Drive on the left':'Drive on the right')+'. '+(L.h?'Height limit '+L.h.toFixed(2)+' m':UNSURE.has(c)?'Height limit not known':'No national height limit')));
-    d.append(el('p','hint',BANTEXT[c]||'No general weekend ban found. Cities can have their own limits, so check before you go.'),el('p','hint',(UNSURE.has(c)?'Weight limit not known, so check it.':'Usual weight limit '+(c==='FR'?40:L.t)+' tonnes'+(L.w||'')+'.')+' Breaks: 45 minutes after 4.5 hours of driving, as in the UK.'),...(CAMOFF[c]?[el('p','hint',CAMOFF[c])]:[]),el('p','hint','Rules checked in December 2026. City low emission zones are not checked.'));return d});
+    d.append(el('p','hint',BANTEXT[c]||'No general weekend ban found. Cities can have their own limits, so check before you go.'),el('p','hint',(UNSURE.has(c)?'Weight limit not known, so check it.':'Usual weight limit '+(c==='FR'?40:L.t)+' tonnes'+(L.w||'')+'.')+' Breaks: 45 minutes after 4.5 hours of driving, as in the UK.'),...(VANOFF[c]?[el('p','hint',VANOFF[c])]:[]),el('p','hint','Rules checked in December 2026. City low emission zones are not checked.'));return d});
 }
 
 /* ---------- driving view ---------- */
@@ -1282,7 +1286,7 @@ function guide(){
   if(left<35&&!n.arrived){n.arrived=true;talk('You have arrived.',true);strip('You have arrived');banner();clearInterval(n.timer);return}
   if(n.arrived)return;
   // Low bridges and trouble ahead come before ordinary turn calls.
-  for(const a of r.alerts){const d=a.at-n.at;if(a.cam&&CAMOFF[here])continue;if(!a.told&&d>0&&d<(a.within||(a.bad?1.2*MI:2*MI))){a.told=true;talk((d>300?'In '+metresSay(d)+'. ':'')+say1(a.say)+'.',a.bad,a.bad)}}
+  for(const a of r.alerts){const d=a.at-n.at;if(a.cam&&(a.van?VANOFF:CAMOFF)[here])continue;if(!a.told&&d>0&&d<(a.within||(a.bad?1.2*MI:2*MI))){a.told=true;talk((d>300?'In '+metresSay(d)+'. ':'')+say1(a.say)+'.',a.bad,a.bad)}}
   if(t){
     const d=t.at-n.at,fast=v>17,due=Math.max(60,v*(fast?11:7)),stages=[[due,'now'],[fast?805:320,'mid'],...(fast?[[MI*1.05,'far']]:[])];
     const hit=stages.find(([m])=>d<=m);
@@ -1447,7 +1451,7 @@ const ABOUT=[
   [/abnormal|permit|escort|wide load/,'This app does not check permits or notices for abnormal loads. In Great Britain, start with the ESDAL service on GOV.UK.'],
   [/hazard|adr|dangerous|tunnel/,'This app does not check tunnel rules for dangerous goods. Check your route before you set off.'],
   [/\b(low )?emission|ulez|clean air|lez\b/,'This app does not check clean air or low emission zones yet.'],
-  [/speed cam|camera|speed van/,'Speed cameras show on the map when you zoom in, and on your route. While driving, you hear a warning before each one. To report a mobile speed van, press the warning button while driving, or say "report a speed van". Alerts are off in countries such as Germany, France and Switzerland, where the law bans or limits them.'],
+  [/speed cam|camera|speed van/,'Speed cameras show on the map when you zoom in, and on your route. While driving, you hear a warning before each one. To report a mobile speed van, press the warning button while driving, or say "report a speed van". Alerts are on only where they are clearly allowed: the UK, Belgium, the Netherlands, Luxembourg, Spain, Finland, Sweden, Czechia and Poland. Van reports are off in Spain too.'],
   [/europe|france|ireland|germany|spain|italy|poland/,'The app covers Europe, except Ukraine, Belarus and Russia. Each route abroad lists that country’s height limit and lorry bans, and distances switch to kilometres.'],
   [/\b(hi|hello|hey|help|what can you do)\b/,'']];
 /* Understands set requests on the device, with no online service. */
@@ -1632,7 +1636,7 @@ const lineBox=l=>{const b=[180,90,-180,-90];for(const p of l){b[0]=Math.min(b[0]
 const routeReports=r=>loadReports(lineBox(r.line)).catch(()=>{});
 setInterval(()=>{if(NAV.on&&!document.hidden||NAV.on&&PHONE)routeReports(NAV.r)},15e4);
 map?.on('moveend',()=>{if(NAV.on||map.getZoom()<9)return;const b=map.getBounds();const x=[Math.max(EDGE[0],b.getWest()),Math.max(EDGE[1],b.getSouth()),Math.min(EDGE[2],b.getEast()),Math.min(EDGE[3],b.getNorth())];if(x[0]<x[2]&&x[1]<x[3])loadReports(x).catch(()=>{})});
-async function send(kind,at){if(kind==='van'&&!camOk(at))throw new Error('Speed van reports are off in '+landName(landAt(at))+', because of the law there.');const j=await askRep('/reports/add',{kind,at:[+at[0].toFixed(5),+at[1].toFixed(5)]});const b=[at[0]-.02,at[1]-.02,at[0]+.02,at[1]+.02];repBoxes.length=0;await loadReports(b,0).catch(()=>{});return j.id}
+async function send(kind,at){if(kind==='van'&&!camOk(at))throw new Error('Speed van reports are off in '+landName(landAt(at))+', because the law there bans them or is not clear.');const j=await askRep('/reports/add',{kind,at:[+at[0].toFixed(5),+at[1].toFixed(5)]});const b=[at[0]-.02,at[1]-.02,at[0]+.02,at[1]+.02];repBoxes.length=0;await loadReports(b,0).catch(()=>{});return j.id}
 async function vote(k,ok){const j=await askRep('/reports/vote',{id:k.id,ok});if(!j.id)REP.delete(k.id);else{k.mine=ok?1:0;if(ok){k.mins=0;k.got=Date.now()}}repBoxes.length=0;fresh();return j}
 const hazards=r=>[...REP.values()].filter(k=>(k.kind!=='van'||on.van)&&!isGate(k.kind)&&!isSpace(k.kind)&&r.near(k.at).some(s=>s.d<60));
 const why=e=>e.status===429?'Too many reports from here for now. Try again in a few minutes.':/Tallroute server|Speed van/.test(e.message)?e.message:'That did not send. Check your internet and try again.';
@@ -1652,7 +1656,7 @@ $('rep-go').onclick=async()=>{const k=repKind();$('rep-go').disabled=true;$('rep
 $('home-rep').onclick=()=>openReport(false);
 /* While driving: one press reports the spot the lorry is at. */
 $('nr-l').append(...Object.entries(RK).filter(([,x])=>x[2]).map(([k,[t]])=>{const b=el('button','',t);b.type='button';b.dataset.k=k;b.onclick=()=>{$('nav-report').hidden=true;drop(k)};return b}));
-$('nav-rep').onclick=()=>{for(const b of $('nr-l').children)if(b.dataset.k==='van')b.hidden=!!CAMOFF[here];$('nav-report').hidden=false};$('nr-x').onclick=()=>{$('nav-report').hidden=true};
+$('nav-rep').onclick=()=>{for(const b of $('nr-l').children)if(b.dataset.k==='van')b.hidden=!!VANOFF[here];$('nav-report').hidden=false};$('nr-x').onclick=()=>{$('nav-report').hidden=true};
 async function drop(k){if(NAV.preview){navSay('Reports are off in a preview.',4000);return''}if(!NAV.fix)return navSay('Waiting for your position.',4000);try{const id=await send(k,NAV.fix.p);asked.add(id);navSay('Reported: '+RK[k][0]+'. Thank you.',5000);return''}catch(e){navSay(why(e),6000);return''}}
 const heard=t=>/speed (van|trap|camera|gun)|camera van|mobile camera|\bpolice\b/.test(t)?'van':/crash|accident|collision/.test(t)?'crash':/clos|shut|blocked road/.test(t)?'closed':/queue|traffic|jam|congest/.test(t)?'queue':/park/.test(t)?'parked':/tree|branch/.test(t)?'tree':/low|cable|wire/.test(t)?'low':/tight|narrow/.test(t)?'tight':/flood|water/.test(t)?'flood':/ice|icy|snow/.test(t)?'ice':null;
 /* Just after passing a report, asks if it is still there. */
@@ -1723,7 +1727,7 @@ function roadFacts(r){
 
 /* What these add to the route list, the spoken warnings and the map. */
 const extraItems=(r,pos)=>[...camsOn(r).map(k=>({id:k.id,kind:'cam',p:k.at,at:pos(k.at),title:camName(k),text:camLimit(k)})),...hazards(r).map(k=>({id:k.id,kind:'haz',cls:k.kind==='van'?'van':'',p:k.at,at:pos(k.at),title:RK[k.kind][0],text:trust(k)+'. From Tallroute drivers.',now:false})),...roadThings(r).map(k=>({id:k.id,kind:'road',p:k.at,at:pos(k.line?k.line[0]:k.at),title:k.title,text:k.sub||''}))];
-const extraAlerts=(r,pos)=>[...camAlerts(r,pos),...hazards(r).map(k=>({id:k.id,cam:k.kind==='van',at:pos(k.at),text:RK[k.kind][0]+(k.yes>1?', confirmed':', one report'),say:(k.yes>1?k.yes+' drivers have':'A driver has')+' reported '+RK[k.kind][1]+' ahead'})),...(r.hard||[]).filter(k=>k.bad).map(k=>({id:k.id,at:pos(k.line[0]),text:k.title,say:k.title+' ahead. Check the signs',bad:true}))];
+const extraAlerts=(r,pos)=>[...camAlerts(r,pos),...hazards(r).map(k=>({id:k.id,cam:k.kind==='van',van:k.kind==='van',at:pos(k.at),text:RK[k.kind][0]+(k.yes>1?', confirmed':', one report'),say:(k.yes>1?k.yes+' drivers have':'A driver has')+' reported '+RK[k.kind][1]+' ahead'})),...(r.hard||[]).filter(k=>k.bad).map(k=>({id:k.id,at:pos(k.line[0]),text:k.title,say:k.title+' ahead. Check the signs',bad:true}))];
 function extraPins(r,close,inside,aside){
   const mine=r?new Set(along(r).map(k=>k.id)):new Set();
   camPins(r,close,inside,aside);
@@ -1733,13 +1737,13 @@ function extraPins(r,close,inside,aside){
 }
 /* ---------- speed cameras and mobile speed vans ---------- */
 /* Fixed cameras come from OpenStreetMap, one file for each country. Vans are driver reports.
-   Countries where the law bans or limits these warnings have no camera file, and the app gives no warnings there. */
+   Countries where these warnings are banned, limited or unclear have no camera file, and the app gives no warnings there. */
 const CAMS=[],CAMGOT={};
 function loadCams(c){
-  if(c==='IM')c='GB';if(!c||!LANDS[c]||CAMOFF[c])return;
-  return CAMGOT[c]??=fetch('app/cams/'+c+'.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{j.c.forEach(([x,y,v,avg,b],i)=>CAMS.push({id:c+'c'+i,at:[x,y],v,avg,b}));for(const r of[...routes,...(NAV.r?[NAV.r]:[])])delete r.cams;fresh()}).catch(()=>{if(navigator.onLine)CAMGOT[c]=Promise.resolve();else delete CAMGOT[c]});
+  if(!c||!LANDS[c]||CAMOFF[c])return;
+  return CAMGOT[c]??=fetch('app/cams/'+c+'.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{j.c.forEach(([x,y,v,avg,b],i)=>{const l=landAt([x,y]);if(!l||!CAMOFF[l])CAMS.push({id:c+'c'+i,at:[x,y],v,avg,b})});for(const r of[...routes,...(NAV.r?[NAV.r]:[])])delete r.cams;fresh()}).catch(()=>{if(navigator.onLine)CAMGOT[c]=Promise.resolve();else delete CAMGOT[c]});
 }
-const camOk=p=>{const c=landAt(p);return!!c&&!!LANDS[c]&&!CAMOFF[c]};
+const camOk=p=>{const c=landAt(p);return!!c&&!!LANDS[c]&&!VANOFF[c]};
 const camName=k=>k.avg?'Average speed check':'Speed camera',camLimit=k=>k.v?'Limit '+Math.abs(k.v)+(k.v<0?' mph':' km/h'):'';
 /* Cameras beside the route that face this way, or whose direction is not known. */
 function camsOn(r){
@@ -1753,13 +1757,13 @@ const camAlerts=(r,pos)=>camsOn(r).filter((k,i,l)=>!i||k.m-l[i-1].m>500||k.v!==l
 function camPins(r,close,inside,aside){
   if(NAV.on&&CAMOFF[here])return;const z=map.getZoom(),mine=new Set((r?camsOn(r):[]).map(k=>k.id));
   if(on.cam)CAMS.filter(k=>mine.has(k.id)||z>=11&&inside(k.at)).slice(0,250).forEach(k=>pin(k.at,'cam'+aside(mine.has(k.id)),'',camName(k),(k.v?camLimit(k)+'. ':'')+'OpenStreetMap. Some cameras are missing or have moved.'));
-  if(on.van)for(const k of REP.values())if(k.kind==='van'&&(close&&inside(k.at)||r&&r.near(k.at).some(s=>s.d<60)))pin(k.at,'van','',RK.van[0],trust(k)+'. From Tallroute drivers.',null,k);
+  if(on.van&&!(NAV.on&&VANOFF[here]))for(const k of REP.values())if(k.kind==='van'&&(close&&inside(k.at)||r&&r.near(k.at).some(s=>s.d<60)))pin(k.at,'van','',RK.van[0],trust(k)+'. From Tallroute drivers.',null,k);
 }
 function camFacts(r){
   const l=camsOn(r),v=hazards(r).filter(k=>k.kind==='van'),offs=[...new Set(landsOf(r).map(k=>k.c))].filter(c=>CAMOFF[c]),out=[];
   if(v.length)out.push(fact(pinOf({kind:'van'}),v.length+' mobile speed van'+(v.length>1?'s':'')+' reported on this route',trust(v[0])));
   if(l.length)out.push(fact(pinOf({kind:'cam'}),l.length+' speed camera'+(l.length>1?'s':'')+' on this route',offs.length?'Not counting '+names(offs)+', where alerts are off':'Some may be missing, so keep to the limit'));
-  else if(offs.length&&on.cam)out.push(fact(pinOf({kind:'cam'}),'Camera alerts are off in '+names(offs),'The law there bans or limits them'));
+  else if(offs.length&&on.cam)out.push(fact(pinOf({kind:'cam'}),'Camera alerts are off in '+names(offs),'The law there bans them, limits them or is not clear'));
   return out;
 }
 
