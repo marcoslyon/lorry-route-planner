@@ -7,7 +7,10 @@ sed -i.bak 's#"webDir":"www"#"webDir":"build-www"#' capacitor.config.json
 npx cap add $P
 if [ $P = android ]; then
   for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do n=${d%%:*}; s=${d##*:}; for f in ic_launcher ic_launcher_round; do convert www/app/icon-1024.png -resize ${s}x$s android/app/src/main/res/mipmap-$n/$f.png; done; done
-  rm -rf android/app/src/main/res/mipmap-anydpi-v26
+  # adaptive icon: full-bleed art, so round and squircle launchers fill their shape
+  R=android/app/src/main/res; rm -rf $R/mipmap-anydpi-v26 $R/mipmap-*/ic_launcher_foreground.png; mkdir -p $R/mipmap-anydpi-v26 $R/drawable-nodpi
+  cp www/app/icon-android-432.png $R/drawable-nodpi/icon_art.png
+  for f in ic_launcher ic_launcher_round; do printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@android:color/black"/><foreground android:drawable="@drawable/icon_art"/></adaptive-icon>' > $R/mipmap-anydpi-v26/$f.xml; done
   M=android/app/src/main/AndroidManifest.xml
   grep -q ACCESS_FINE_LOCATION $M || perl -0pi -e 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n</manifest>#' $M
   mkdir -p ~/.android; cp debug.keystore ~/.android/debug.keystore
