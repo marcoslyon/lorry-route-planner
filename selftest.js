@@ -1,7 +1,7 @@
 /* Used only by the automated checks: works the app like a driver would and logs what happens. Not in the apps people install. */
 (async()=>{const $=i=>document.getElementById(i),z=ms=>new Promise(r=>setTimeout(r,ms)),log=(...a)=>console.log('SELFTEST '+a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')),until=async(f,ms)=>{const t=Date.now();while(Date.now()-t<ms){if(f())return true;await z(250)}return false};
 addEventListener('error',e=>log('PAGE ERROR',e.message));
-try{await z(4000);log('native',!!__lorry.PHONE,'plugins',Object.keys(window.Capacitor?.Plugins||{}));if(!$('welcome').hidden){$('presets').children[0].click();$('welcome-go').click()}
+try{await z(4000);log('native',!!__lorry.PHONE,'plugins',Object.keys(window.Capacitor?.Plugins||{}));$('terms-ok')?.click();if(!$('welcome').hidden){$('presets').children[0].click();$('welcome-go').click()}
 await z(3000);log('screen home');await z(5000);$('to').value='Wem';$('to').dispatchEvent(new Event('input'));$('go').click();
 const ok=await until(()=>!$('results').hidden||$('status').className==='err',60000);log('routes',ok,$('status').innerText,$('routes').innerText.slice(0,90).replace(/\s+/g,' '));
 log('voice',await until(()=>/ready|failed/.test(__lorry.VOICE.state),180000),__lorry.VOICE.state,__lorry.VOICE.pct,__lorry.VOICE.stage,Math.round((Date.now()-__lorry.VOICE.stageAt)/1000));await z(3000);log('screen routes');await z(6000);
