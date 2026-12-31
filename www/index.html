@@ -72,7 +72,7 @@ button:disabled{opacity:.35;cursor:default}
 #save-form .f{display:grid;gap:8px}#save-form label{font-size:15px;color:var(--dim);margin-top:8px}#save-form .quick{margin-top:0}#sv-here{justify-self:start}#sv-s:empty{display:none}#sv-s{font-weight:600;margin-top:4px}#sv-del{background:none;color:var(--bad)}
 
 /* a found route */
-#sum-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}#sum-row .round{background:var(--card)}#sum{all:unset;box-sizing:border-box;flex:1;min-width:0;cursor:pointer}#sum b{display:block;font-size:21px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sum small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sum u{text-underline-offset:3px;color:var(--ink)}
+#sum-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}#sum-row .round{background:var(--card)}#sum{all:unset;box-sizing:border-box;flex:1;min-width:0;cursor:pointer}#sum-w{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sum b{display:block;font-size:21px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sum small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sum u{text-underline-offset:3px;color:var(--ink)}
 .alts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}.alt{flex:1 0 auto;min-width:104px;background:var(--card);border-radius:18px;padding:11px 14px;display:grid;gap:1px;text-align:left;font-weight:600;min-height:0}.alt b{font-size:18px;font-weight:800;white-space:nowrap}.alt small{white-space:nowrap}.alt.on{box-shadow:inset 0 0 0 2.5px var(--acc)}.alt .bad{color:var(--bad);font-weight:700}
 .big{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;color:var(--ink);font-size:18px}.big.s b{font-size:30px}.big b{font-size:38px;font-weight:800;line-height:1;letter-spacing:-.8px}.big span{font-weight:700;text-align:right}
 .route>p{color:var(--dim);margin:4px 0 14px;font-size:16px}
@@ -217,7 +217,7 @@ input[type=checkbox]{width:52px;height:32px;border-radius:16px;background:#7b8b9
 <h3>Where</h3><div class="group"><p class="box" id="rep-w" role="status"></p><div class="two"><button type="button" id="rep-here">Where I am</button><button type="button" id="rep-map">Pick on map</button></div></div>
 <button type="button" class="go" id="rep-go">Send report</button><p class="hint" id="rep-s" role="status"></p><p class="hint">Other drivers see what it is, where and when. They do not see who you are. Only fill this in when parked.</p></div>
 <div id="near" hidden><div class="head"><button type="button" class="round" id="near-x" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button><h2 id=near-h></h2></div><div class="group" id="near-l"></div><p class="hint" id="near-s" role="status"></p></div>
-<div id="sum-row" hidden><button type="button" class="round" id="trip-x" aria-label="Back to the start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" id="sum" aria-label="Change this trip"><b id="sum-t"></b><small id="sum-s"></small></button><button type="button" class="round" id="sum-save"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></button></div>
+<div id="sum-row" hidden><button type="button" class="round" id="trip-x" aria-label="Back to the start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" id="sum" aria-label="Change this trip"><b id="sum-t"></b><small id="sum-w" hidden></small><small id="sum-s"></small></button><button type="button" class="round" id="sum-save"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></button></div>
 <form id="form" hidden><div class="head"><button type="button" class="round" id="plan-x" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg></button><h2>Plan a route</h2></div>
 <div class="trip"><div class="stop"><input id="from" aria-label="Start" placeholder="My location" autocomplete="off" enterkeyhint="next"><select id="from-o" aria-label="Which start place" hidden></select></div>
 <div class="stop to"><input id="to" aria-label="Destination" placeholder="Town, postcode or address" autocomplete="off" enterkeyhint="go"><select id="to-o" aria-label="Which destination" hidden></select></div>
@@ -970,7 +970,7 @@ $('swap').onclick=()=>{const a=$('from').value||'',b=$('to').value,c=chosen.from
 /* After a search the form folds into one line; Edit opens it again. */
 function showTrip(on){
   mode(on?'trip':'plan');starred();
-  if(on){foldCredits();$('sum-t').textContent=$('to').value;$('sum-s').replaceChildren('From '+($('from').value||HERE)+'. ',el('u','','Change'))}
+  if(on){foldCredits();$('sum-t').textContent=$('to').value;{const w=(chosen.to?.name||'').split(', ').filter(x=>x!=='United Kingdom'&&bareWords(x)!==bareWords($('to').value)).slice(0,3).join(', ');$('sum-w').textContent=w;$('sum-w').hidden=!w}$('sum-s').replaceChildren('From '+($('from').value||HERE)+'. ',el('u','','Change'))}
 }
 $('sum').onclick=()=>{stale();showTrip(false);say('');sheet('full')};
 let recents=[];try{recents=JSON.parse(store.get('lorry.recent'))||[]}catch{}
@@ -1073,7 +1073,7 @@ const FINDS=new Map();let sid=null,sugT,sugFor='',sugWait=false,sugBad=false;
 const askFind=(path,b)=>getJSON(SERVER+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)},9000);
 const inEdge=p=>p&&p[0]>EDGE[0]&&p[0]<EDGE[2]&&p[1]>EDGE[1]&&p[1]<EDGE[3];
 /* Near here comes first: the driver's last known spot, or the map when it is zoomed in. Rounded to about a kilometre. */
-const findNear=()=>{const c=map?.getCenter(),p=meAt||(c&&map.getZoom()>7?[c.lng,c.lat]:null);return inEdge(p)?p.map(v=>+v.toFixed(2)):null};
+const findNear=()=>{const c=map?.getCenter(),p=meAt||(c&&map.getZoom()>7?[c.lng,c.lat]:here==='GB'?[-1.9,52.8]:null);return inEdge(p)?p.map(v=>+v.toFixed(2)):null};
 async function suggest(q){
   const k=q.trim().toLowerCase();if(FINDS.has(k))return FINDS.get(k);sid??=crypto.randomUUID?.();const at=findNear(),j=await askFind('/suggest',{q:q.trim().slice(0,100),...(at?{at}:{}),...(sid?{sid}:{})});
   if(FINDS.size>200)FINDS.clear();FINDS.set(k,j.results);return j.results;
@@ -1083,7 +1083,7 @@ async function pickFind(x){if(!x.at){const j=await askFind('/place',{type:x.type
 const bareWords=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 /* The best answers for a whole typed place. Only ones that hold every word that was typed, with an exact name first. */
 async function findPlace(q){
-  const w=bareWords(q),tight=w.replace(/ /g,''),l=(await suggest(q)).filter(x=>{const t=bareWords(x.title+' '+x.sub);return w.split(' ').every(k=>t.includes(k))||t.replace(/ /g,'').includes(tight)});
+  const w=bareWords(q),tight=w.replace(/ /g,''),l=(await suggest(q)).filter(x=>{const t=bareWords(x.title+' '+x.sub),has=new Set(t.split(' '));return w.split(' ').every(k=>has.has(k))||/\d/.test(tight)&&tight.length>4&&t.replace(/ /g,'').includes(tight)}); // whole words only, so that Wem never becomes Wembley
   const rank=x=>(bareWords(x.title).replace(/ /g,'')===tight?4:0)+(x.type==='area'?1:0)+(/United Kingdom$/.test(x.sub)===(here==='GB')?2:0);
   return l.map((x,i)=>[x,rank(x)-i*.3]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 }
