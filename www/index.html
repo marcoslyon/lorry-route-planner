@@ -1073,19 +1073,27 @@ const FINDS=new Map();let sid=null,sugT,sugFor='',sugWait=false,sugBad=false;
 const askFind=(path,b)=>getJSON(SERVER+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)},9000);
 const inEdge=p=>p&&p[0]>EDGE[0]&&p[0]<EDGE[2]&&p[1]>EDGE[1]&&p[1]<EDGE[3];
 /* Near here comes first: the driver's last known spot, or the map when it is zoomed in. Rounded to about a kilometre. */
-const findNear=()=>{const c=map?.getCenter(),p=meAt||(c&&map.getZoom()>7?[c.lng,c.lat]:here==='GB'?[-1.9,52.8]:null);return inEdge(p)?p.map(v=>+v.toFixed(2)):null};
-async function suggest(q){
-  const k=q.trim().toLowerCase();if(FINDS.has(k))return FINDS.get(k);sid??=crypto.randomUUID?.();const at=findNear(),j=await askFind('/suggest',{q:q.trim().slice(0,100),...(at?{at}:{}),...(sid?{sid}:{})});
-  if(FINDS.size>200)FINDS.clear();FINDS.set(k,j.results);return j.results;
+const findNear=()=>{const c=map?.getCenter(),p=meAt||(c&&map.getZoom()>7?[c.lng,c.lat]:null);return inEdge(p)?p.map(v=>+v.toFixed(2)):null};
+const isTown=(x,w)=>x.type==='area'&&bareWords(x.title.replace(/\s*\(.*/,''))===w;
+/* A search near the driver can bury a far-off town under local streets of the same name, so then the search is made again for everywhere. wide: insist on finding that town. */
+async function suggest(q,wide){
+  const t=q.trim().slice(0,100),k=t.toLowerCase(),w=bareWords(t),at=findNear(),old=FINDS.get(k);if(old&&(!wide||old.wide))return old;sid??=crypto.randomUUID?.();
+  const ask=at=>askFind('/suggest',{q:t,...(at?{at}:{}),...(sid?{sid}:{})}).then(j=>j.results);let l=old||await ask(at);
+  if(at&&!/\d/.test(t)&&(wide?!l.some(x=>isTown(x,w)):!l.some(x=>x.type==='area')))try{const far=await ask();l=[...far.filter(x=>isTown(x,w)),...l,...(wide?far:[])];l=l.filter((x,i)=>l.findIndex(y=>y.id===x.id)===i);l.wide=true}catch{}
+  if(wide)l.wide=true;if(FINDS.size>200)FINDS.clear();FINDS.set(k,l);return l;
 }
 /* A suggestion has no position until it is picked. */
 async function pickFind(x){if(!x.at){const j=await askFind('/place',{type:x.type,id:x.id,...(sid?{sid}:{})});x.at=j.at;x.door=j.door}sid=null;return{at:x.at,q:x.title,name:[x.title,x.sub].filter(Boolean).join(', '),town:x.type==='area'&&x.area!=='postalCode',door:x.door}}
 const bareWords=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 /* The best answers for a whole typed place. Only ones that hold every word that was typed, with an exact name first. */
 async function findPlace(q){
-  const w=bareWords(q),tight=w.replace(/ /g,''),l=(await suggest(q)).filter(x=>{const t=bareWords(x.title+' '+x.sub),has=new Set(t.split(' '));return w.split(' ').every(k=>has.has(k))||/\d/.test(tight)&&tight.length>4&&t.replace(/ /g,'').includes(tight)}); // whole words only, so that Wem never becomes Wembley
-  const rank=x=>(bareWords(x.title).replace(/ /g,'')===tight?4:0)+(x.type==='area'?1:0)+(/United Kingdom$/.test(x.sub)===(here==='GB')?2:0);
-  return l.map((x,i)=>[x,rank(x)-i*.3]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const w=bareWords(q),tight=w.replace(/ /g,''),code=/\d/.test(tight),exact=x=>bareWords(x.title).replace(/ /g,'')===tight;
+  // whole words only, so that Wem never becomes Wembley
+  let l=(await suggest(q,true)).filter(x=>{const t=bareWords(x.title+' '+x.sub),has=new Set(t.split(' '));return w.split(' ').every(k=>has.has(k))||code&&tight.length>4&&t.replace(/ /g,'').includes(tight)});
+  // One word on its own is a town or a full name. "Ely" must not become Ely Close, so anything less goes to the other search.
+  if(!code&&!w.includes(' ')&&!l.some(x=>isTown(x,w)||exact(x)))return[];
+  const rank=x=>(isTown(x,w)?6:exact(x)?4:0)+(/United Kingdom$/.test(x.sub)===(here==='GB')?3:0);
+  return l.map((x,i)=>[x,rank(x)-i*.1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 }
 function typed(){
   const q=$(fld).value.trim();clearTimeout(sugT);sugBad=false;sugWait=false;
