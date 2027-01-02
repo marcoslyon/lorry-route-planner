@@ -1,0 +1,44 @@
+SELFTEST native true plugins ["CapacitorHttp","Console","WebView","CapacitorCookies","SystemBars","BackgroundGeolocation","KeepAwake","NativePurchases","SpeechRecognition"]
+SELFTEST screen home
+SELFTEST routes true   23 min 11 miles Fastest 27 min 13 miles 3 min slower 41 min 22 miles Low bridge No low 
+SELFTEST voice true ready 100 sounds 0
+SELFTEST screen routes
+SELFTEST speech {"available":true} {"speechRecognition":"prompt"}
+SELFTEST helper ["route",{"to":"Leeds"}]
+SELFTEST drive {"i":0,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":1,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":2,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":3,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST screen drive
+SELFTEST drive {"i":4,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":5,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":6,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":7,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":8,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":9,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":10,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":11,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":12,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST background now
+SELFTEST drive {"i":13,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":14,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":15,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":16,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":17,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":18,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":19,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":20,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":21,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":22,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":23,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":24,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":25,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":26,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":27,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":28,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":29,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":30,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":31,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":32,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST drive {"i":33,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+SELFTEST done

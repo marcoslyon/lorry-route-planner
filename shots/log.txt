@@ -1,0 +1,332 @@
+2027-01-02 20:19:35.395 App[17223:57321] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/C64CD6DE-06DF-4E9D-9CE0-084F51672E89/data/Containers/Data/Application/874FC9FE-5CF3-4E92-955A-D65A41CCB93F/Library/Cookies/app.lorryroutes.test.binarycookies
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  SystemBars setStyle 125920971
+⚡️  TO JS undefined
+⚡️  WebView loaded
+⚡️  [log] - SELFTEST native true plugins ["CapacitorHttp","Console","WebView","CapacitorCookies","SystemBars","BackgroundGeolocation","KeepAwake","NativePurchases","SpeechRecognition"]
+⚡️  [log] - SELFTEST screen home
+⚡️  To Native ->  BackgroundGeolocation addWatcher 125920972
+⚡️  TO JS {"altitude":0,"longitude":-2.754,"altitudeAccuracy":-1,"speed":null,"bearing":null,"latitude":52.707700000000003,"accuracy":5,"simulated":true,"time":1798921216085}
+⚡️  To Native ->  BackgroundGeolocation removeWatcher 125920973
+⚡️  TO JS undefined
+⚡️  [log] - SELFTEST routes true   23 min 11 miles Fastest 27 min 13 miles 3 min slower 41 min 22 miles Low bridge No low 
+⚡️  [log] - SELFTEST voice true ready 100 sounds 0
+⚡️  [log] - SELFTEST screen routes
+⚡️  To Native ->  SpeechRecognition available 125920974
+⚡️  TO JS {"available":true}
+⚡️  To Native ->  SpeechRecognition checkPermissions 125920975
+⚡️  TO JS {"speechRecognition":"prompt"}
+⚡️  [log] - SELFTEST speech {"available":true} {"speechRecognition":"prompt"}
+⚡️  [log] - SELFTEST helper ["route",{"to":"Leeds"}]
+⚡️  To Native ->  KeepAwake keepAwake 125920976
+⚡️  TO JS undefined
+⚡️  To Native ->  BackgroundGeolocation addWatcher 125920977
+⚡️  [log] - SELFTEST drive {"i":0,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":1,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":2,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":3,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST screen drive
+⚡️  [log] - SELFTEST drive {"i":4,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":5,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":6,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":7,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":8,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":9,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":10,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":11,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":12,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST background now
+⚡️  [log] - SELFTEST drive {"i":13,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":14,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":15,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":16,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":17,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":18,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":19,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":20,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":21,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":22,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":23,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":24,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":25,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":26,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":27,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":28,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":29,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":30,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":31,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":32,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST drive {"i":33,"hidden":false,"on":true,"at":null,"fixAge":null,"mph":0,"audio":"running","used":"natural","said":"Starting route to Wem. 23 minutes."}
+⚡️  [log] - SELFTEST done
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.707700000000003,"altitude":0,"time":1798921343682,"bearing":318.9909130984106,"simulated":true,"longitude":-2.754,"altitudeAccuracy":-1}
+⚡️  TO JS {"longitude":-2.7541165269115186,"speed":12,"time":1798921344683,"altitude":0,"latitude":52.707781392593489,"altitudeAccuracy":-1,"simulated":true,"bearing":318.9909130984106,"accuracy":5}
+⚡️  TO JS {"longitude":-2.7542314575645355,"accuracy":5,"bearing":319.67061299238429,"altitudeAccuracy":-1,"latitude":52.707863620214262,"simulated":true,"speed":12,"time":1798921345683,"altitude":0}
+⚡️  TO JS {"time":1798921346685,"altitudeAccuracy":-1,"simulated":true,"altitude":0,"accuracy":5,"speed":12,"bearing":320.38129047919699,"longitude":-2.7543447803562673,"latitude":52.707946766154876}
+⚡️  TO JS {"simulated":true,"speed":12,"accuracy":5,"altitude":0,"altitudeAccuracy":-1,"time":1798921347695,"longitude":-2.7544572823715705,"bearing":321.12588861753756,"latitude":52.708031528681879}
+⚡️  TO JS {"accuracy":5,"latitude":52.708116449611097,"altitude":0,"time":1798921348695,"longitude":-2.7545668573207207,"speed":12,"altitudeAccuracy":-1,"simulated":true,"bearing":321.91372025578471}
+⚡️  TO JS {"simulated":true,"speed":12,"accuracy":5,"altitude":0,"altitudeAccuracy":-1,"time":1798921349698,"longitude":-2.7546745881220667,"bearing":322.73347260620608,"latitude":52.70820244764343}
+⚡️  TO JS {"latitude":52.708289272233515,"time":1798921350698,"simulated":true,"accuracy":5,"bearing":323.59706816860438,"altitudeAccuracy":-1,"longitude":-2.7547799907017936,"speed":12,"altitude":0}
+⚡️  TO JS {"bearing":324.50534915647268,"accuracy":5,"longitude":-2.7548835503793092,"time":1798921351703,"speed":12,"latitude":52.708377472371367,"altitude":0,"simulated":true,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.708466402713469,"time":1798921352705,"simulated":true,"accuracy":5,"bearing":325.4684186724221,"altitudeAccuracy":-1,"longitude":-2.7549842983209509,"speed":12,"altitude":0}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.708556823356147,"longitude":-2.7550828948480053,"accuracy":5,"altitudeAccuracy":-1,"bearing":326.4834861862073,"simulated":true,"time":1798921353711}
+⚡️  TO JS {"simulated":true,"longitude":-2.7551781866727105,"altitudeAccuracy":-1,"time":1798921354712,"altitude":0,"accuracy":5,"bearing":327.56499190409613,"latitude":52.708647902053912,"speed":12}
+⚡️  TO JS {"simulated":true,"longitude":-2.7552711183176801,"altitudeAccuracy":-1,"time":1798921355720,"altitude":0,"accuracy":5,"bearing":328.70851220109148,"latitude":52.708740768624601,"speed":12}
+⚡️  TO JS {"simulated":true,"longitude":-2.7553606993779218,"altitudeAccuracy":-1,"time":1798921356727,"altitude":0,"accuracy":5,"bearing":329.93642723073265,"latitude":52.708834768117171,"speed":12}
+⚡️  TO JS {"latitude":52.708930547150281,"simulated":true,"longitude":-2.7554472165679313,"altitudeAccuracy":-1,"accuracy":5,"bearing":331.24877089407897,"altitude":0,"speed":12,"time":1798921357741}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.709027207785219,"altitude":0,"time":1798921358750,"bearing":332.66626553131334,"simulated":true,"longitude":-2.7555294753374393,"altitudeAccuracy":-1}
+⚡️  TO JS {"time":1798921359760,"latitude":52.709125270446627,"altitudeAccuracy":-1,"simulated":true,"bearing":334.18765861631698,"accuracy":5,"longitude":-2.7556075670901938,"altitude":0,"speed":12}
+⚡️  TO JS {"altitudeAccuracy":-1,"simulated":true,"longitude":-2.755681022042149,"bearing":335.83740177617318,"accuracy":5,"speed":12,"time":1798921360772,"latitude":52.709224717122048,"altitude":0}
+⚡️  TO JS {"altitudeAccuracy":-1,"simulated":true,"longitude":-2.7557487539002454,"bearing":337.63605393198009,"accuracy":5,"speed":12,"time":1798921361774,"latitude":52.709324706374169,"altitude":0}
+⚡️  TO JS {"latitude":52.709425938545628,"accuracy":5,"altitude":0,"simulated":true,"time":1798921362776,"speed":12,"altitudeAccuracy":-1,"longitude":-2.7558107642841678,"bearing":339.59205095267606}
+⚡️  TO JS {"time":1798921363778,"altitudeAccuracy":-1,"accuracy":5,"latitude":52.70952848187931,"longitude":-2.7558664176380732,"simulated":true,"altitude":0,"speed":12,"bearing":341.75552402424677}
+⚡️  TO JS {"latitude":52.709632257228819,"longitude":-2.7559148219581968,"bearing":344.18243020749486,"altitudeAccuracy":-1,"altitude":0,"accuracy":5,"simulated":true,"speed":12,"time":1798921364778}
+⚡️  TO JS {"speed":12,"altitude":0,"simulated":true,"time":1798921365780,"latitude":52.709737529648358,"altitudeAccuracy":-1,"longitude":-2.7559549674979307,"bearing":346.95889495633782,"accuracy":5}
+⚡️  TO JS {"altitude":0,"speed":12,"latitude":52.70984393309822,"longitude":-2.7559850241582242,"simulated":true,"time":1798921366782,"altitudeAccuracy":-1,"bearing":350.26445135411933,"accuracy":5}
+⚡️  TO JS {"latitude":52.709951301157609,"time":1798921367782,"simulated":true,"accuracy":5,"bearing":354.518803465568,"altitudeAccuracy":-1,"longitude":-2.7560019868482875,"speed":12,"altitude":0}
+⚡️  TO JS {"latitude":52.710000000000001,"time":1798921368790,"simulated":true,"accuracy":5,"bearing":48.814074834297351,"altitudeAccuracy":-1,"longitude":-2.7559999999999998,"speed":12,"altitude":0}
+⚡️  TO JS {"latitude":52.71007127075076,"time":1798921369794,"simulated":true,"accuracy":5,"bearing":48.814074834297351,"altitudeAccuracy":-1,"longitude":-2.755865895772172,"speed":12,"altitude":0}
+⚡️  TO JS {"accuracy":5,"simulated":true,"longitude":-2.7557316561384928,"speed":12,"bearing":48.62456223635715,"time":1798921370802,"latitude":52.7101430910107,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"accuracy":5,"simulated":true,"latitude":52.710215364739895,"longitude":-2.7555974835498418,"altitudeAccuracy":-1,"bearing":48.431412429403863,"speed":12,"time":1798921371812,"altitude":0}
+⚡️  TO JS {"accuracy":5,"simulated":true,"latitude":52.710287533203704,"longitude":-2.7554644289437769,"altitudeAccuracy":-1,"bearing":48.234800307631801,"speed":12,"time":1798921372817,"altitude":0}
+⚡️  TO JS {"accuracy":5,"simulated":true,"latitude":52.710359659180476,"longitude":-2.7553323768369213,"altitudeAccuracy":-1,"bearing":48.036202142749865,"speed":12,"time":1798921373817,"altitude":0}
+⚡️  TO JS {"speed":12,"longitude":-2.755200149237961,"bearing":47.835409025495956,"time":1798921374822,"latitude":52.710432391680584,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5}
+⚡️  TO JS {"time":1798921375828,"latitude":52.710505467948131,"altitudeAccuracy":-1,"simulated":true,"bearing":47.630526943819206,"accuracy":5,"longitude":-2.7550682477179764,"altitude":0,"speed":12}
+⚡️  TO JS {"latitude":52.710579122189174,"time":1798921376838,"simulated":true,"accuracy":5,"bearing":47.422210023241398,"altitudeAccuracy":-1,"longitude":-2.7549362699299786,"speed":12,"altitude":0}
+⚡️  TO JS {"latitude":52.710653298580887,"bearing":47.20968966011678,"simulated":true,"accuracy":5,"altitude":0,"altitudeAccuracy":-1,"speed":12,"time":1798921377862,"longitude":-2.7548043420836228}
+⚡️  TO JS {"time":1798921378870,"longitude":-2.754673681689574,"speed":12,"bearing":46.993020718673769,"accuracy":5,"altitudeAccuracy":-1,"simulated":true,"altitude":0,"latitude":52.710727321584343}
+⚡️  TO JS {"latitude":52.710801354180013,"bearing":46.77412427388068,"time":1798921379873,"speed":12,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"longitude":-2.7545440012030054}
+⚡️  TO JS {"latitude":52.710875563095307,"time":1798921380874,"simulated":true,"accuracy":5,"bearing":46.552468896206058,"altitudeAccuracy":-1,"longitude":-2.7544150154269214,"speed":12,"altitude":0}
+⚡️  TO JS {"simulated":true,"altitudeAccuracy":-1,"altitude":0,"latitude":52.710950271926407,"accuracy":5,"bearing":46.327485709383204,"time":1798921381877,"speed":12,"longitude":-2.7542861778136141}
+⚡️  TO JS {"latitude":52.711025575217263,"time":1798921382885,"simulated":true,"accuracy":5,"bearing":46.098088259374592,"altitudeAccuracy":-1,"longitude":-2.7541573516860391,"speed":12,"altitude":0}
+⚡️  TO JS {"bearing":45.863859085485743,"latitude":52.711101043068581,"altitude":0,"accuracy":5,"time":1798921383890,"longitude":-2.7540292959501365,"altitudeAccuracy":-1,"speed":12,"simulated":true}
+⚡️  TO JS {"latitude":52.711176489363751,"altitudeAccuracy":-1,"speed":12,"bearing":45.626041261755944,"time":1798921384891,"longitude":-2.7539023354910648,"accuracy":5,"altitude":0,"simulated":true}
+⚡️  TO JS {"simulated":true,"bearing":45.385154591339514,"speed":12,"time":1798921385899,"latitude":52.71125284766665,"altitude":0,"accuracy":5,"longitude":-2.7537749164081542,"altitudeAccuracy":-1}
+⚡️  TO JS {"simulated":true,"bearing":45.13806211933376,"speed":12,"time":1798921386906,"latitude":52.711329425305216,"altitude":0,"accuracy":5,"longitude":-2.7536482287953929,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.711405899993686,"bearing":44.886885211657194,"speed":12,"simulated":true,"accuracy":5,"time":1798921387907,"longitude":-2.7535228159241689,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.711482674306666,"time":1798921388908,"simulated":true,"accuracy":5,"bearing":44.632612038883494,"altitudeAccuracy":-1,"longitude":-2.7533980242904379,"speed":12,"altitude":0}
+⚡️  TO JS {"accuracy":5,"simulated":true,"latitude":52.711559898044015,"longitude":-2.7532736312112811,"bearing":44.373799766247295,"speed":12,"time":1798921389910,"altitudeAccuracy":-1,"altitude":0}
+⚡️  TO JS {"latitude":52.711637420927282,"time":1798921390911,"simulated":true,"accuracy":5,"bearing":44.109805755964842,"altitudeAccuracy":-1,"longitude":-2.7531499021201031,"speed":12,"altitude":0}
+⚡️  TO JS {"latitude":52.711715929084399,"bearing":43.841012934498721,"speed":12,"simulated":true,"accuracy":5,"time":1798921391920,"longitude":-2.7530257714105235,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.711794080503083,"time":1798921392921,"simulated":true,"accuracy":5,"bearing":43.56483002257059,"altitudeAccuracy":-1,"longitude":-2.7529033914949093,"speed":12,"altitude":0}
+⚡️  TO JS {"accuracy":5,"simulated":true,"latitude":52.711873272733619,"longitude":-2.7527805851272298,"bearing":43.285896422454975,"speed":12,"time":1798921393930,"altitudeAccuracy":-1,"altitude":0}
+⚡️  TO JS {"latitude":52.711952712755085,"bearing":42.999011317866319,"speed":12,"simulated":true,"accuracy":5,"time":1798921394937,"longitude":-2.7526586245745444,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.712032117625171,"bearing":42.706878058182639,"speed":12,"simulated":true,"accuracy":5,"time":1798921395940,"longitude":-2.7525379582677409,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"time":1798921396947,"speed":12,"accuracy":5,"altitudeAccuracy":-1,"longitude":-2.7524172949080374,"altitude":0,"simulated":true,"bearing":42.410427678243508,"latitude":52.71211234951668}
+⚡️  TO JS {"latitude":52.712192494189104,"bearing":42.106219366892311,"time":1798921397950,"speed":12,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"longitude":-2.7522980416919505}
+⚡️  TO JS {"bearing":41.79758511013975,"altitudeAccuracy":-1,"simulated":true,"time":1798921398957,"latitude":52.712273380698981,"accuracy":5,"speed":12,"altitude":0,"longitude":-2.7521789816333353}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.71235427327143,"altitude":0,"time":1798921399958,"bearing":41.481105988921456,"simulated":true,"longitude":-2.752061229800939,"altitudeAccuracy":-1}
+⚡️  TO JS {"bearing":41.159503372099429,"altitudeAccuracy":-1,"simulated":true,"time":1798921400965,"latitude":52.712435966827272,"accuracy":5,"speed":12,"altitude":0,"longitude":-2.7519436504947263}
+⚡️  TO JS {"simulated":true,"speed":12,"time":1798921401968,"latitude":52.712517831861767,"longitude":-2.7518271876846536,"accuracy":5,"altitudeAccuracy":-1,"bearing":40.82935752249616,"altitude":0}
+⚡️  TO JS {"latitude":52.712600249497548,"bearing":40.49301034372872,"speed":12,"simulated":true,"accuracy":5,"time":1798921402973,"longitude":-2.751711323033633,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.712683508739524,"bearing":40.14864703583428,"speed":12,"simulated":true,"accuracy":5,"time":1798921403984,"longitude":-2.7515956925480949,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.712766397347266,"bearing":39.794731504242364,"speed":12,"simulated":true,"accuracy":5,"time":1798921404984,"longitude":-2.7514820121153143,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.71285085389372,"bearing":39.436279055124722,"speed":12,"simulated":true,"accuracy":5,"time":1798921406000,"longitude":-2.7513676338859332,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"altitude":0,"altitudeAccuracy":-1,"bearing":39.064340154827697,"time":1798921407000,"latitude":52.712934608251501,"longitude":-2.7512556995252888,"simulated":true,"accuracy":5}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.713019392339532,"altitude":0,"time":1798921408007,"bearing":38.688895533654858,"simulated":true,"longitude":-2.751143898410144,"altitudeAccuracy":-1}
+⚡️  TO JS {"longitude":-2.7510332738091572,"accuracy":5,"time":1798921409013,"altitude":0,"speed":12,"simulated":true,"bearing":38.301807539165296,"altitudeAccuracy":-1,"latitude":52.713104455736129}
+⚡️  TO JS {"longitude":-2.7509241087946501,"accuracy":5,"time":1798921410014,"altitude":0,"speed":12,"simulated":true,"bearing":37.90618425090333,"altitudeAccuracy":-1,"latitude":52.713189598969279}
+⚡️  TO JS {"longitude":-2.7508159517061044,"accuracy":5,"time":1798921411015,"altitude":0,"speed":12,"simulated":true,"bearing":37.502699562041485,"altitudeAccuracy":-1,"latitude":52.713275192763767}
+⚡️  TO JS {"longitude":-2.7507085987728646,"time":1798921412017,"altitude":0,"bearing":37.089255439987518,"latitude":52.713361431552471,"altitudeAccuracy":-1,"simulated":true,"accuracy":5,"speed":12}
+⚡️  TO JS {"latitude":52.71344801619486,"simulated":true,"altitude":0,"speed":12,"accuracy":5,"longitude":-2.7506024671357872,"time":1798921413019,"bearing":36.664487599091942,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.713535238705063,"altitude":0,"time":1798921414021,"bearing":36.22948396233911,"simulated":true,"longitude":-2.7504972387942899,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.713623011204305,"bearing":35.782309512426963,"speed":12,"simulated":true,"accuracy":5,"time":1798921415025,"longitude":-2.750393070611997,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"simulated":true,"bearing":35.322926373896095,"speed":12,"time":1798921416031,"latitude":52.713711441103875,"altitude":0,"accuracy":5,"longitude":-2.7502898860100928,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.713800831266127,"altitude":0,"time":1798921417041,"bearing":34.850227414668076,"simulated":true,"longitude":-2.7501873945140254,"altitudeAccuracy":-1}
+⚡️  TO JS {"longitude":-2.7500866816165885,"time":1798921418047,"altitude":0,"bearing":34.361915502821944,"latitude":52.713890286396129,"altitudeAccuracy":-1,"simulated":true,"accuracy":5,"speed":12}
+⚡️  TO JS {"simulated":true,"bearing":33.862421663738012,"speed":12,"time":1798921419053,"latitude":52.713980382905191,"altitude":0,"accuracy":5,"longitude":-2.7499871333670551,"altitudeAccuracy":-1}
+⚡️  TO JS {"simulated":true,"bearing":33.347899846048279,"speed":12,"time":1798921420055,"latitude":52.714070524769213,"altitude":0,"accuracy":5,"longitude":-2.7498894565402385,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.71416190159016,"bearing":32.821256626710408,"speed":12,"simulated":true,"accuracy":5,"time":1798921421063,"longitude":-2.7497924115794632,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"longitude":-2.7496973631041435,"time":1798921422066,"altitude":0,"bearing":32.274610622453466,"latitude":52.71425330133782,"altitudeAccuracy":-1,"simulated":true,"accuracy":5,"speed":12}
+⚡️  TO JS {"simulated":true,"bearing":31.714606005777167,"speed":12,"time":1798921423076,"latitude":52.714345956982903,"altitude":0,"accuracy":5,"longitude":-2.7496030818191395,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.714438325854161,"bearing":31.132606306787981,"speed":12,"simulated":true,"accuracy":5,"time":1798921424077,"longitude":-2.7495112140363118,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"simulated":true,"bearing":30.537722718929054,"speed":12,"time":1798921425079,"latitude":52.714531350830072,"altitude":0,"accuracy":5,"longitude":-2.7494208508518687,"altitudeAccuracy":-1}
+⚡️  TO JS {"simulated":true,"bearing":29.922924405120565,"speed":12,"time":1798921426089,"latitude":52.714625761566104,"altitude":0,"accuracy":5,"longitude":-2.7493313761277545,"altitudeAccuracy":-1}
+⚡️  TO JS {"simulated":true,"bearing":29.281931450347855,"speed":12,"time":1798921427094,"latitude":52.714720031438574,"altitude":0,"accuracy":5,"longitude":-2.7492443320513402,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.714815191706698,"altitude":0,"time":1798921428100,"bearing":28.624263891354101,"simulated":true,"longitude":-2.749158814953558,"altitudeAccuracy":-1}
+⚡️  TO JS {"longitude":-2.7490748303711099,"time":1798921429109,"altitude":0,"bearing":27.941328361664489,"latitude":52.71491135491511,"altitudeAccuracy":-1,"simulated":true,"accuracy":5,"speed":12}
+⚡️  TO JS {"latitude":52.715008132820174,"bearing":27.230645647184524,"speed":12,"simulated":true,"accuracy":5,"time":1798921430119,"longitude":-2.748992825176138,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.715104657194019,"altitude":0,"time":1798921431119,"bearing":26.493476067264695,"simulated":true,"longitude":-2.7489136043683939,"altitudeAccuracy":-1}
+⚡️  TO JS {"longitude":-2.7488359428825753,"time":1798921432127,"altitude":0,"bearing":25.735272041025652,"latitude":52.715202503724669,"altitudeAccuracy":-1,"simulated":true,"accuracy":5,"speed":12}
+⚡️  TO JS {"latitude":52.715301218875055,"simulated":true,"altitude":0,"speed":12,"accuracy":5,"longitude":-2.7487603497602016,"time":1798921433137,"bearing":24.941234893663012,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.715400738318905,"altitude":0,"time":1798921434149,"bearing":24.112596126834781,"simulated":true,"longitude":-2.7486870042060478,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.715500081355259,"altitude":0,"time":1798921435155,"bearing":23.247192204769117,"simulated":true,"longitude":-2.748616734657781,"altitudeAccuracy":-1}
+⚡️  TO JS {"simulated":true,"altitude":0,"bearing":22.351422882892219,"time":1798921436159,"speed":12,"latitude":52.715600237101569,"altitudeAccuracy":-1,"longitude":-2.748548924244727,"accuracy":5}
+⚡️  TO JS {"longitude":-2.7484840779186621,"speed":12,"latitude":52.71570066111488,"bearing":21.4128849656108,"time":1798921437160,"accuracy":5,"altitude":0,"simulated":true,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"accuracy":5,"latitude":52.715801965275261,"altitude":0,"time":1798921438163,"bearing":20.433234903757274,"simulated":true,"longitude":-2.7484219323758405,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.715903699922094,"time":1798921439163,"simulated":true,"accuracy":5,"bearing":19.401606187437114,"altitudeAccuracy":-1,"longitude":-2.748362935068037,"speed":12,"altitude":0}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"speed":12,"longitude":-2.7483066057827732,"altitude":0,"latitude":52.716007034313257,"simulated":true,"bearing":18.317357530335496,"time":1798921440173}
+⚡️  TO JS {"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921441182,"latitude":52.716110981473918,"longitude":-2.7482537553437933,"bearing":17.159527984775238,"accuracy":5,"altitude":0}
+⚡️  TO JS {"speed":12,"time":1798921442194,"latitude":52.716215568571108,"longitude":-2.7482045998161424,"altitude":0,"bearing":15.930501730184973,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"simulated":true,"bearing":14.618516679860551,"speed":12,"time":1798921443195,"latitude":52.716319991628126,"altitude":0,"accuracy":5,"longitude":-2.7481597524931951,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921444203,"latitude":52.716425687472494,"longitude":-2.7481188658774083,"bearing":13.22060071941274,"accuracy":5,"altitude":0}
+⚡️  TO JS {"time":1798921445211,"accuracy":5,"altitude":0,"bearing":11.693444213764383,"latitude":52.716532180508793,"altitudeAccuracy":-1,"longitude":-2.7480825731181491,"speed":12,"simulated":true}
+⚡️  TO JS {"latitude":52.716638581331665,"bearing":10.009967771688045,"simulated":true,"longitude":-2.7480516491493288,"altitudeAccuracy":-1,"time":1798921446223,"altitude":0,"speed":12,"accuracy":5}
+⚡️  TO JS {"bearing":8.1328849800990266,"altitudeAccuracy":-1,"speed":12,"latitude":52.716747210541676,"time":1798921447241,"altitude":0,"longitude":-2.74802608748778,"accuracy":5,"simulated":true}
+⚡️  TO JS {"speed":12,"altitudeAccuracy":-1,"longitude":-2.7480077901603495,"latitude":52.716854887924974,"simulated":true,"bearing":5.8919800270722016,"time":1798921448246,"altitude":0,"accuracy":5}
+⚡️  TO JS {"longitude":-2.7479982101886575,"altitudeAccuracy":-1,"latitude":52.716963263524647,"accuracy":5,"speed":12,"time":1798921449252,"simulated":true,"bearing":3.0729025866092785,"altitude":0}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.716999999999999,"longitude":-2.7480000000000002,"bearing":31.607502246252654,"time":1798921450259,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"speed":12,"accuracy":5,"longitude":-2.7479060661445542,"latitude":52.717092701261862,"simulated":true,"time":1798921451269,"altitudeAccuracy":-1,"altitude":0,"bearing":31.607502246252654}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.717184745799059,"longitude":-2.747813230882552,"bearing":31.488585169782489,"time":1798921452270,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"latitude":52.717277917330549,"longitude":-2.7477196953691392,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":31.369913711481807,"time":1798921453282}
+⚡️  TO JS {"latitude":52.717370883397138,"time":1798921454291,"simulated":true,"accuracy":5,"bearing":31.249164232771253,"altitudeAccuracy":-1,"longitude":-2.7476268080832713,"speed":12,"altitude":0}
+⚡️  TO JS {"latitude":52.717464235713571,"longitude":-2.7475339788397126,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":31.128059077051386,"time":1798921455303}
+⚡️  TO JS {"latitude":52.71755732794977,"longitude":-2.7474418539652814,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":31.005815162587432,"time":1798921456310}
+⚡️  TO JS {"speed":12,"accuracy":5,"longitude":-2.7473503351984419,"latitude":52.717650257279217,"simulated":true,"time":1798921457315,"altitudeAccuracy":-1,"altitude":0,"bearing":30.883276930886922}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.717742953636055,"longitude":-2.7472594900439518,"bearing":30.760314181089271,"time":1798921458315,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"longitude":-2.7471689341093408,"altitudeAccuracy":-1,"simulated":true,"speed":12,"time":1798921459316,"bearing":30.637018398216227,"accuracy":5,"altitude":0,"latitude":52.717835808950426}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.717928818723792,"longitude":-2.7470786647152394,"bearing":30.512859782506236,"time":1798921460317,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"latitude":52.718022471077695,"longitude":-2.7469882246528989,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":30.387797699610694,"time":1798921461324}
+⚡️  TO JS {"simulated":true,"altitude":0,"speed":12,"accuracy":5,"time":1798921462327,"bearing":30.261193784300623,"longitude":-2.7468985710932126,"latitude":52.718115780891559,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.718209715524104,"longitude":-2.7468087755421715,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":30.134378637926922,"time":1798921463334}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.718303977987404,"longitude":-2.7467191309484371,"bearing":30.006019286697413,"time":1798921464344,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.718397563604121,"longitude":-2.7466305939856164,"bearing":29.876506791898677,"time":1798921465346,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"latitude":52.718491536088891,"longitude":-2.7465421548407862,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":29.747227764451644,"time":1798921466350}
+⚡️  TO JS {"speed":12,"altitude":0,"latitude":52.718585352819176,"longitude":-2.7464543285914238,"bearing":29.616699298680434,"time":1798921467351,"altitudeAccuracy":-1,"simulated":true,"accuracy":5}
+⚡️  TO JS {"simulated":true,"altitude":0,"speed":12,"accuracy":5,"time":1798921468361,"bearing":29.485670452023154,"longitude":-2.7463660694884697,"latitude":52.718680135796056,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.718774237909095,"time":1798921469363,"simulated":true,"accuracy":5,"bearing":29.352546719553015,"altitudeAccuracy":-1,"longitude":-2.74627891894125,"speed":12,"altitude":0}
+⚡️  TO JS {"simulated":true,"altitude":0,"speed":12,"accuracy":5,"time":1798921470364,"bearing":29.21964656589812,"longitude":-2.7461921501760247,"latitude":52.718868438535246,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.718962733939286,"longitude":-2.7461057695190716,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":29.085861027597613,"time":1798921471366}
+⚡️  TO JS {"simulated":true,"altitude":0,"speed":12,"accuracy":5,"time":1798921472368,"bearing":28.951185472825493,"longitude":-2.7460196111527129,"latitude":52.719057309293348,"altitudeAccuracy":-1}
+⚡️  TO JS {"latitude":52.719153030439067,"longitude":-2.7459328964404648,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":28.815341170698144,"time":1798921473382}
+⚡️  TO JS {"simulated":true,"latitude":52.719248496183504,"longitude":-2.7458469067283704,"altitude":0,"time":1798921474391,"altitudeAccuracy":-1,"accuracy":5,"bearing":28.677049670378953,"speed":12}
+⚡️  TO JS {"altitude":0,"altitudeAccuracy":-1,"simulated":true,"accuracy":5,"time":1798921475399,"longitude":-2.7457614153170553,"latitude":52.719343956957005,"bearing":28.538330379060866,"speed":12}
+⚡️  TO JS {"latitude":52.719439927754749,"altitude":0,"longitude":-2.7456759651518516,"accuracy":5,"simulated":true,"speed":12,"altitudeAccuracy":-1,"bearing":28.398811488175369,"time":1798921476411}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"simulated":true,"time":1798921477419,"altitude":0,"latitude":52.719535662728781,"speed":12,"longitude":-2.7455912260142399,"bearing":28.257719455188607}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"simulated":true,"time":1798921478426,"altitude":0,"latitude":52.71963139816004,"speed":12,"longitude":-2.7455069879065417,"bearing":28.116146469072234}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"simulated":true,"time":1798921479427,"altitude":0,"latitude":52.719726661396422,"speed":12,"longitude":-2.7454236658766074,"bearing":27.973734458238336}
+⚡️  TO JS {"latitude":52.719822123175696,"altitude":0,"longitude":-2.745340670971173,"accuracy":5,"simulated":true,"speed":12,"altitudeAccuracy":-1,"bearing":27.831188914443278,"time":1798921480428}
+⚡️  TO JS {"altitude":0,"altitudeAccuracy":-1,"simulated":true,"accuracy":5,"time":1798921481429,"longitude":-2.7452580954420038,"latitude":52.719917682297151,"bearing":27.687492781386069,"speed":12}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"simulated":true,"time":1798921482430,"altitude":0,"latitude":52.720013325787875,"speed":12,"longitude":-2.7451759536657416,"bearing":27.542785992651027}
+⚡️  TO JS {"latitude":52.72010918840234,"time":1798921483431,"simulated":true,"accuracy":5,"bearing":27.397076067027431,"altitudeAccuracy":-1,"longitude":-2.745094133688962,"speed":12,"altitude":0}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"bearing":27.250141831840548,"speed":12,"time":1798921484434,"longitude":-2.7450126010957101,"altitude":0,"latitude":52.720205316923668,"simulated":true}
+⚡️  TO JS {"latitude":52.720302468000213,"simulated":true,"altitude":0,"speed":12,"accuracy":5,"longitude":-2.7449307242771854,"time":1798921485446,"bearing":27.101893851056307,"altitudeAccuracy":-1}
+⚡️  TO JS {"longitude":-2.7448500117057955,"time":1798921486449,"simulated":true,"altitude":0,"latitude":52.720398862244323,"accuracy":5,"bearing":26.951126420384526,"altitudeAccuracy":-1,"speed":12}
+⚡️  TO JS {"latitude":52.720496026151928,"time":1798921487459,"simulated":true,"accuracy":5,"bearing":26.800608767327773,"altitudeAccuracy":-1,"longitude":-2.7447691829966132,"speed":12,"altitude":0}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"bearing":26.647925911507059,"speed":12,"time":1798921488460,"longitude":-2.7446895070469379,"altitude":0,"latitude":52.720592441885358,"simulated":true}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"bearing":26.495471201391258,"speed":12,"time":1798921489462,"longitude":-2.7446101883348177,"altitude":0,"latitude":52.720689065835025,"simulated":true}
+⚡️  TO JS {"latitude":52.720786502594855,"longitude":-2.7445307392625775,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":26.341715977668695,"time":1798921490470}
+⚡️  TO JS {"longitude":-2.744451525102245,"time":1798921491481,"simulated":true,"altitude":0,"latitude":52.720884320348688,"accuracy":5,"bearing":26.185662126613348,"altitudeAccuracy":-1,"speed":12}
+⚡️  TO JS {"latitude":52.720982039599321,"time":1798921492490,"simulated":true,"accuracy":5,"bearing":26.027976047518603,"altitudeAccuracy":-1,"longitude":-2.7443729399524877,"speed":12,"altitude":0}
+⚡️  TO JS {"longitude":-2.744295230853441,"time":1798921493493,"simulated":true,"altitude":0,"latitude":52.72107935153219,"accuracy":5,"bearing":25.869420181557274,"altitudeAccuracy":-1,"speed":12}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"bearing":25.710495069281819,"speed":12,"time":1798921494495,"longitude":-2.7442180396703244,"altitude":0,"latitude":52.7211767017724,"simulated":true}
+⚡️  TO JS {"latitude":52.721274275084987,"longitude":-2.7441412237327372,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":25.550458991725108,"time":1798921495498}
+⚡️  TO JS {"latitude":52.721383564569912,"longitude":-2.7440558063734231,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":25.388987457269707,"time":1798921496649}
+⚡️  TO JS {"latitude":52.721484120480348,"longitude":-2.7439778596680986,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":25.206639419085025,"time":1798921497680}
+⚡️  TO JS {"altitude":0,"latitude":52.721582761955496,"accuracy":5,"altitudeAccuracy":-1,"bearing":25.037788212060786,"longitude":-2.7439019809312137,"time":1798921498690,"simulated":true,"speed":12}
+⚡️  TO JS {"altitudeAccuracy":-1,"time":1798921499691,"latitude":52.721680702690897,"altitude":0,"simulated":true,"speed":12,"longitude":-2.7438272122915937,"accuracy":5,"bearing":24.871034811767728}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"bearing":24.70433744720015,"speed":12,"time":1798921500692,"longitude":-2.7437529739444035,"altitude":0,"latitude":52.721778694957152,"simulated":true}
+⚡️  TO JS {"altitudeAccuracy":-1,"time":1798921501693,"latitude":52.721876875243709,"altitude":0,"simulated":true,"speed":12,"longitude":-2.743679166585133,"accuracy":5,"bearing":24.536398934711695}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"bearing":24.3669625559914,"speed":12,"time":1798921502700,"longitude":-2.7436054268723979,"altitude":0,"latitude":52.721975738412702,"simulated":true}
+⚡️  TO JS {"altitude":0,"latitude":52.722074518041687,"accuracy":5,"altitudeAccuracy":-1,"bearing":24.195132931128207,"longitude":-2.7435323365985647,"time":1798921503704,"simulated":true,"speed":12}
+⚡️  TO JS {"accuracy":5,"altitudeAccuracy":-1,"bearing":24.022227094721661,"speed":12,"time":1798921504708,"longitude":-2.7434597563460943,"altitude":0,"latitude":52.722173405562771,"simulated":true}
+⚡️  TO JS {"latitude":52.722272058642645,"longitude":-2.7433879398986627,"simulated":true,"altitude":0,"altitudeAccuracy":-1,"accuracy":5,"speed":12,"bearing":23.84788812987949,"time":1798921505709}
+⚡️  TO JS {"altitudeAccuracy":-1,"bearing":23.672709941793642,"simulated":true,"latitude":52.722371506099329,"altitude":0,"longitude":-2.7433161429238653,"accuracy":5,"time":1798921506717,"speed":12}
+⚡️  TO JS {"altitudeAccuracy":-1,"simulated":true,"bearing":23.494816274444542,"speed":12,"latitude":52.722470616317288,"accuracy":5,"time":1798921507975,"altitude":0,"longitude":-2.74324519275179}
+⚡️  TO JS {"bearing":23.316224363946347,"altitudeAccuracy":-1,"latitude":52.722569692193652,"accuracy":5,"altitude":0,"speed":12,"time":1798921508975,"simulated":true,"longitude":-2.7431748710169299}
+⚡️  TO JS {"latitude":52.722673377315211,"altitude":0,"bearing":23.136369769547219,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921510022,"longitude":-2.7431019124479081,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"bearing":22.946608250035688,"time":1798921511037,"accuracy":5,"longitude":-2.7430322866212249,"speed":12,"latitude":52.722773240191437,"simulated":true,"altitude":0}
+⚡️  TO JS {"accuracy":5,"bearing":22.762504634395611,"time":1798921512038,"longitude":-2.7429635276278073,"altitude":0,"speed":12,"latitude":52.722872749176354,"altitudeAccuracy":-1,"simulated":true}
+⚡️  TO JS {"latitude":52.722972450507534,"altitude":0,"bearing":22.57765590728313,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921513040,"longitude":-2.7428952499280692,"accuracy":5}
+⚡️  TO JS {"altitude":0,"latitude":52.723072598570852,"altitudeAccuracy":-1,"time":1798921514044,"speed":12,"longitude":-2.7428272958243323,"accuracy":5,"simulated":true,"bearing":22.390960837000531}
+⚡️  TO JS {"altitude":0,"latitude":52.723172641182984,"altitudeAccuracy":-1,"time":1798921515047,"speed":12,"longitude":-2.7427600482061916,"accuracy":5,"simulated":true,"bearing":22.201954479626409}
+⚡️  TO JS {"altitude":0,"latitude":52.72327268358481,"altitudeAccuracy":-1,"time":1798921516049,"speed":12,"longitude":-2.7426934382671848,"accuracy":5,"simulated":true,"bearing":22.011658926870322}
+⚡️  TO JS {"latitude":52.723372996866658,"altitude":0,"bearing":21.819848378385529,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921517051,"longitude":-2.7426272905901756,"accuracy":5}
+⚡️  TO JS {"latitude":52.723477829977185,"altitude":0,"bearing":21.625963835312557,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921518097,"longitude":-2.7425588394961835,"accuracy":5}
+⚡️  TO JS {"altitude":0,"latitude":52.723579057883825,"altitudeAccuracy":-1,"time":1798921519106,"speed":12,"longitude":-2.7424934297939081,"accuracy":5,"simulated":true,"bearing":21.421540364049925}
+⚡️  TO JS {"latitude":52.723680245972915,"altitude":0,"bearing":21.222571264267369,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921520113,"longitude":-2.7424287127351827,"accuracy":5}
+⚡️  TO JS {"altitude":0,"latitude":52.723781578437503,"altitudeAccuracy":-1,"time":1798921521120,"speed":12,"longitude":-2.7423645747124312,"accuracy":5,"simulated":true,"bearing":21.02201474788091}
+⚡️  TO JS {"latitude":52.723883334807539,"altitude":0,"bearing":20.819466828570985,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921522129,"longitude":-2.7423008474191213,"accuracy":5}
+⚡️  TO JS {"bearing":20.614313675437984,"altitudeAccuracy":-1,"latitude":52.723984730361096,"accuracy":5,"altitude":0,"speed":12,"time":1798921523134,"simulated":true,"longitude":-2.7422380295778734}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.724085822279235,"speed":12,"bearing":20.408123406571054,"longitude":-2.7421760828820898,"accuracy":5,"simulated":true,"time":1798921524135,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.72418792636558,"altitudeAccuracy":-1,"time":1798921525144,"speed":12,"longitude":-2.7421142078877563,"accuracy":5,"simulated":true,"bearing":20.200760871474547}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.724290133363098,"speed":12,"bearing":19.989432301414318,"longitude":-2.7420529745125868,"accuracy":5,"simulated":true,"time":1798921526153,"altitude":0}
+⚡️  TO JS {"latitude":52.724392142584193,"altitude":0,"bearing":19.775976686238778,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921527158,"longitude":-2.7419925674091639,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.72449443471632,"speed":12,"bearing":19.560993741416087,"longitude":-2.7419327056772418,"accuracy":5,"simulated":true,"time":1798921528165,"altitude":0}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.7245964054555,"speed":12,"bearing":19.343410581975725,"longitude":-2.7418737493582395,"accuracy":5,"simulated":true,"time":1798921529168,"altitude":0}
+⚡️  TO JS {"latitude":52.724698736988046,"altitude":0,"bearing":19.124489803306279,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921530172,"longitude":-2.7418153068014113,"accuracy":5}
+⚡️  TO JS {"bearing":18.902696951833221,"altitudeAccuracy":-1,"latitude":52.724800781936715,"accuracy":5,"altitude":0,"speed":12,"time":1798921531173,"simulated":true,"longitude":-2.7417577557606441}
+⚡️  TO JS {"latitude":52.724903882699735,"altitude":0,"bearing":18.679407580866666,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921532182,"longitude":-2.7417003476355353,"accuracy":5}
+⚡️  TO JS {"bearing":18.451560832952548,"altitudeAccuracy":-1,"latitude":52.725006461791125,"accuracy":5,"altitude":0,"speed":12,"time":1798921533185,"simulated":true,"longitude":-2.7416439776217691}
+⚡️  TO JS {"bearing":18.222630230540144,"altitudeAccuracy":-1,"latitude":52.725109236634822,"accuracy":5,"altitude":0,"speed":12,"time":1798921534189,"simulated":true,"longitude":-2.7415882506638298}
+⚡️  TO JS {"latitude":52.725211905510903,"altitude":0,"bearing":17.990942964565555,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921535190,"longitude":-2.7415333380407225,"accuracy":5}
+⚡️  TO JS {"altitude":0,"latitude":52.725314628875914,"altitudeAccuracy":-1,"time":1798921536190,"speed":12,"longitude":-2.741479158487111,"accuracy":5,"simulated":true,"bearing":17.757129911259792}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.725418258214958,"speed":12,"bearing":17.520760127742456,"longitude":-2.7414252763976972,"accuracy":5,"simulated":true,"time":1798921537198,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.725521255491181,"altitudeAccuracy":-1,"time":1798921538199,"speed":12,"longitude":-2.7413725066265964,"accuracy":5,"simulated":true,"bearing":17.279738166554683}
+⚡️  TO JS {"latitude":52.725625045652819,"altitude":0,"bearing":17.037629192679042,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921539206,"longitude":-2.7413201218210008,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.72572830033225,"speed":12,"bearing":16.790940597707877,"longitude":-2.7412688071895648,"accuracy":5,"simulated":true,"time":1798921540206,"altitude":0}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.725831692795701,"speed":12,"bearing":16.542804760343333,"longitude":-2.7412182276595125,"accuracy":5,"simulated":true,"time":1798921541206,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.725935676258416,"altitudeAccuracy":-1,"time":1798921542211,"speed":12,"longitude":-2.74116817536407,"accuracy":5,"simulated":true,"bearing":16.291507112327608}
+⚡️  TO JS {"altitude":0,"latitude":52.726039635317775,"altitudeAccuracy":-1,"time":1798921543215,"speed":12,"longitude":-2.7411189631304342,"accuracy":5,"simulated":true,"bearing":16.035806302585378}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.726144120788241,"speed":12,"bearing":15.777131063892218,"longitude":-2.7410703417273257,"accuracy":5,"simulated":true,"time":1798921544222,"altitude":0}
+⚡️  TO JS {"bearing":15.513959769831793,"altitudeAccuracy":-1,"latitude":52.726248303111213,"accuracy":5,"altitude":0,"speed":12,"time":1798921545224,"simulated":true,"longitude":-2.7410227113458712}
+⚡️  TO JS {"altitude":0,"latitude":52.726352627339097,"altitudeAccuracy":-1,"time":1798921546227,"speed":12,"longitude":-2.7409758730056373,"accuracy":5,"simulated":true,"bearing":15.248313709127148}
+⚡️  TO JS {"latitude":52.726456818598002,"altitude":0,"bearing":14.978928434852834,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921547228,"longitude":-2.7409299600301811,"accuracy":5}
+⚡️  TO JS {"altitude":0,"latitude":52.726561317742267,"altitudeAccuracy":-1,"time":1798921548230,"speed":12,"longitude":-2.7408847874792475,"accuracy":5,"simulated":true,"bearing":14.706411519044778}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.726666792805474,"speed":12,"bearing":14.429445147853389,"longitude":-2.7408400895193354,"accuracy":5,"simulated":true,"time":1798921549240,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.726772079296403,"altitudeAccuracy":-1,"time":1798921550247,"speed":12,"longitude":-2.7407963849450256,"accuracy":5,"simulated":true,"bearing":14.146004143881028}
+⚡️  TO JS {"altitude":0,"latitude":52.726877830377241,"altitudeAccuracy":-1,"time":1798921551257,"speed":12,"longitude":-2.7407534138930454,"accuracy":5,"simulated":true,"bearing":13.859103964834793}
+⚡️  TO JS {"latitude":52.726983053863115,"altitude":0,"bearing":13.566736250261656,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921552261,"longitude":-2.740711594203681,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.7270881343035,"speed":12,"bearing":13.271548862386133,"longitude":-2.7406707737604012,"accuracy":5,"simulated":true,"time":1798921553263,"altitude":0}
+⚡️  TO JS {"bearing":12.972285466145259,"altitudeAccuracy":-1,"latitude":52.727193652867257,"accuracy":5,"altitude":0,"speed":12,"time":1798921554267,"simulated":true,"longitude":-2.7406307401661336}
+⚡️  TO JS {"bearing":12.667014271945186,"altitudeAccuracy":-1,"latitude":52.72729992692031,"accuracy":5,"altitude":0,"speed":12,"time":1798921555277,"simulated":true,"longitude":-2.7405914008026495}
+⚡️  TO JS {"altitude":0,"latitude":52.727406296395124,"altitudeAccuracy":-1,"time":1798921556287,"speed":12,"longitude":-2.7405530288064575,"accuracy":5,"simulated":true,"bearing":12.354473448347981}
+⚡️  TO JS {"altitude":0,"latitude":52.727512271748857,"altitudeAccuracy":-1,"time":1798921557292,"speed":12,"longitude":-2.7405158133568781,"accuracy":5,"simulated":true,"bearing":12.036349853312801}
+⚡️  TO JS {"latitude":52.727618828510238,"altitude":0,"bearing":11.713903609821156,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921558302,"longitude":-2.7404794250670523,"accuracy":5}
+⚡️  TO JS {"bearing":11.383736806501107,"altitudeAccuracy":-1,"latitude":52.727724688369655,"accuracy":5,"altitude":0,"speed":12,"time":1798921559303,"simulated":true,"longitude":-2.7404443214099619}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.727831945727317,"speed":12,"bearing":11.049628270886497,"longitude":-2.7404098249575801,"accuracy":5,"simulated":true,"time":1798921560321,"altitude":0}
+⚡️  TO JS {"bearing":10.704257329410058,"altitudeAccuracy":-1,"latitude":52.727937956494785,"accuracy":5,"altitude":0,"speed":12,"time":1798921561324,"simulated":true,"longitude":-2.7403768207569477}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.728045330459224,"speed":12,"bearing":10.356043027800357,"longitude":-2.7403445002872835,"accuracy":5,"simulated":true,"time":1798921562339,"altitude":0}
+⚡️  TO JS {"latitude":52.728151794814792,"altitude":0,"bearing":9.9954317464753331,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921563341,"longitude":-2.7403135929100029,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.728258934647016,"speed":12,"bearing":9.6299069336043939,"longitude":-2.74028364898725,"accuracy":5,"simulated":true,"time":1798921564349,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.728366198828198,"altitudeAccuracy":-1,"time":1798921565357,"speed":12,"longitude":-2.7402548642302915,"accuracy":5,"simulated":true,"bearing":9.2531573414002555}
+⚡️  TO JS {"latitude":52.728473670807304,"altitude":0,"bearing":8.8663763943864691,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921566366,"longitude":-2.7402272491308413,"accuracy":5}
+⚡️  TO JS {"bearing":8.4683354858853885,"altitudeAccuracy":-1,"latitude":52.72858067942267,"accuracy":5,"altitude":0,"speed":12,"time":1798921567370,"simulated":true,"longitude":-2.7402010060725122}
+⚡️  TO JS {"latitude":52.728687504193026,"altitude":0,"bearing":8.0606998409100559,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921568371,"longitude":-2.7401760864001798,"accuracy":5}
+⚡️  TO JS {"altitude":0,"latitude":52.728794668249108,"altitudeAccuracy":-1,"time":1798921569374,"speed":12,"longitude":-2.7401524043817713,"accuracy":5,"simulated":true,"bearing":7.6412596680783089}
+⚡️  TO JS {"bearing":7.2063430784256362,"altitudeAccuracy":-1,"latitude":52.728902690443718,"accuracy":5,"altitude":0,"speed":12,"time":1798921570384,"simulated":true,"longitude":-2.7401299062977755}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729010524867974,"speed":12,"bearing":6.7516041783202345,"longitude":-2.740108878192173,"accuracy":5,"simulated":true,"time":1798921571391,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.729118801915739,"altitudeAccuracy":-1,"time":1798921572401,"speed":12,"longitude":-2.7400892529915857,"accuracy":5,"simulated":true,"bearing":6.2793540082566759}
+⚡️  TO JS {"bearing":5.7835342360016622,"altitudeAccuracy":-1,"latitude":52.729226449112574,"accuracy":5,"altitude":0,"speed":12,"time":1798921573405,"simulated":true,"longitude":-2.7400712935163161}
+⚡️  TO JS {"latitude":52.729334601388274,"altitude":0,"bearing":5.2657304128598028,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921574412,"longitude":-2.7400548748268174,"accuracy":5}
+⚡️  TO JS {"bearing":4.7144629442417472,"altitudeAccuracy":-1,"latitude":52.729442610815852,"accuracy":5,"altitude":0,"speed":12,"time":1798921575417,"simulated":true,"longitude":-2.7400402026477879}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729551241207737,"speed":12,"bearing":4.1254121191448236,"longitude":-2.7400272967224866,"accuracy":5,"simulated":true,"time":1798921576428,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.729659954573719,"altitudeAccuracy":-1,"time":1798921577438,"speed":12,"longitude":-2.7400164043582018,"accuracy":5,"simulated":true,"bearing":3.4808507443276957}
+⚡️  TO JS {"bearing":2.761902687070771,"altitudeAccuracy":-1,"latitude":52.729768686142066,"accuracy":5,"altitude":0,"speed":12,"time":1798921578448,"simulated":true,"longitude":-2.7400077642408864}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729876990140944,"speed":12,"bearing":1.9224584382218943,"longitude":-2.7400017762170261,"accuracy":5,"simulated":true,"time":1798921579453,"altitude":0}
+⚡️  TO JS {"bearing":0.82727244511206421,"altitudeAccuracy":-1,"latitude":52.729984831455617,"accuracy":5,"altitude":0,"speed":12,"time":1798921580453,"simulated":true,"longitude":-2.7399992112430551}
+⚡️  TO JS {"bearing":null,"altitudeAccuracy":-1,"latitude":52.729999999999997,"accuracy":5,"altitude":0,"speed":12,"time":1798921581458,"simulated":true,"longitude":-2.7400000000000002}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921582460,"altitude":0}
+⚡️  TO JS {"bearing":null,"altitudeAccuracy":-1,"latitude":52.729999999999997,"accuracy":5,"altitude":0,"speed":12,"time":1798921583463,"simulated":true,"longitude":-2.7400000000000002}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921584466,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921585468,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921586475,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"speed":12,"bearing":null,"latitude":52.729999999999997,"longitude":-2.7400000000000002,"time":1798921587483,"accuracy":5,"altitude":0,"simulated":true,"altitudeAccuracy":-1}
+⚡️  TO JS {"speed":12,"bearing":null,"latitude":52.729999999999997,"altitudeAccuracy":-1,"simulated":true,"longitude":-2.7400000000000002,"time":1798921588487,"accuracy":5,"altitude":0}
+⚡️  TO JS {"bearing":null,"altitudeAccuracy":-1,"latitude":52.729999999999997,"accuracy":5,"altitude":0,"speed":12,"time":1798921589488,"simulated":true,"longitude":-2.7400000000000002}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921590492,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921591503,"altitude":0}
+⚡️  TO JS {"bearing":null,"altitudeAccuracy":-1,"latitude":52.729999999999997,"accuracy":5,"altitude":0,"speed":12,"time":1798921592506,"simulated":true,"longitude":-2.7400000000000002}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921593512,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"bearing":null,"altitudeAccuracy":-1,"latitude":52.729999999999997,"accuracy":5,"altitude":0,"speed":12,"time":1798921594518,"simulated":true,"longitude":-2.7400000000000002}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921595559,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921596563,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921597570,"altitude":0}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921598571,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921599582,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921600592,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921601593,"altitude":0}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921602601,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921603606,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921604606,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921605614,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"longitude":-2.7400000000000002,"speed":12,"bearing":null,"time":1798921606867,"simulated":true,"latitude":52.729999999999997,"accuracy":5,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921607868,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921608872,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921609882,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921610892,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921611896,"altitude":0}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921612901,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"altitudeAccuracy":-1,"latitude":52.729999999999997,"speed":12,"bearing":null,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"time":1798921613906,"altitude":0}
+⚡️  TO JS {"latitude":52.729999999999997,"altitude":0,"bearing":null,"speed":12,"altitudeAccuracy":-1,"simulated":true,"time":1798921614910,"longitude":-2.7400000000000002,"accuracy":5}
+⚡️  TO JS {"longitude":-2.7400000000000002,"speed":12,"bearing":null,"time":1798921615917,"simulated":true,"latitude":52.729999999999997,"accuracy":5,"altitude":0,"altitudeAccuracy":-1}
+⚡️  TO JS {"altitude":0,"latitude":52.729999999999997,"altitudeAccuracy":-1,"time":1798921616918,"speed":12,"longitude":-2.7400000000000002,"accuracy":5,"simulated":true,"bearing":null}
