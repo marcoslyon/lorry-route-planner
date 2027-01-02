@@ -821,7 +821,7 @@ function play(){
   sing();
   function sing(){
   if(!natural())return phone();
-  c.timer=setTimeout(phone,c.vital?3000:4000);
+  c.timer=setTimeout(phone,!canSpeak||!bestVoice()?15000:c.vital?3000:4000); // with no backup voice, as in the Android app, a late direction beats a lost one
   voiced(c.text,true).then(a=>{
     if(v.cur!==c||c.phone)return;if(v.ctx.state!=='running')return phone();clearTimeout(c.timer);v.used='natural';v.wait=Date.now()-c.t;
     const b=v.ctx.createBuffer(1,a.length,22050);b.copyToChannel(a,0);const s=c.src=v.ctx.createBufferSource();s.buffer=b;s.connect(v.ctx.destination);s.onended=done;s.start();
