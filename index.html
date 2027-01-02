@@ -251,7 +251,7 @@ input[type=checkbox]{width:52px;height:32px;border-radius:16px;background:#7b8b9
 <div class="group" id="install" hidden><div class="box"><b>Put it on your Home Screen</b><small style="display:block;margin-top:4px">In Safari, tap Share, then Add to Home Screen. It then opens full screen, with its own icon.</small></div></div>
 <h3>Look</h3><div class="seg" id="look" role="group" aria-label="Look"><button type="button" data-look-to="dark">Dark</button><button type="button" data-look-to="light">Light</button><button type="button" data-look-to="auto">Auto</button></div>
 <h3>Distances</h3><div class="seg" id="units" role="group" aria-label="Distances"><button type="button" data-u="auto">Auto</button><button type="button" data-u="mi">Miles</button><button type="button" data-u="km">Kilometres</button></div><p class="hint">Auto uses miles in the UK and kilometres elsewhere.</p>
-<h3>Voice</h3><div class="group"><label class="sw" for="vo"><input type="checkbox" id="vo" checked><span>Natural voice<small id="vo-note" role="status"></small></span></label><button type="button" id="vo-try" class="item link">Hear the voice</button></div>
+<h3>Voice</h3><div class="group"><div class="box"><b>Cori</b><small id="vo-note" role="status" style="display:block;margin-top:2px"></small></div><button type="button" id="vo-try" class="item link">Hear the voice</button></div>
 <h3 id="live-h" hidden>Live traffic</h3><div class="group" id="live-g" hidden><div class="box"><p id="live-state" role="status" style="font-weight:600"></p>
 <details><summary class="t">Connect a TomTom key</summary><ol><li>Create a free account at <a href="https://my.tomtom.com/" target="_blank" rel="noopener">my.tomtom.com</a>.</li><li>Open <a href="https://my.tomtom.com/keys" target="_blank" rel="noopener">API &amp; SDK Keys</a> and copy “My first API key”.</li><li>Paste it here. It is saved on this device only.</li></ol>
 <form id="live-form"><label for="tt-key">TomTom key</label><div class="row"><input id="tt-key" type="password" autocomplete="off"><button>Connect</button></div></form></details></div><button type="button" id="live-off" class="item link del" hidden>Turn off and forget the key</button></div>
@@ -752,25 +752,30 @@ $('form').onsubmit=e=>{e.preventDefault();find()};
 const dur=s=>{const m=Math.round(s/60);return(m>=60?Math.floor(m/60)+' h ':'')+m%60+' min'};
 /* ---------- speech ---------- */
 const canSpeak='speechSynthesis'in window;let step=-1,playing=false,utter=null;
-/* The most natural British voice this device offers. */
-function bestVoice(){const rank=v=>(/premium|natural|neural/i.test(v.name+v.voiceURI)?8:/enhanced|google/i.test(v.name+v.voiceURI)?6:/siri/i.test(v.name+v.voiceURI)?5:0)-(/eloquence|espeak/i.test(v.voiceURI+v.name)||/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name)?4:0)+(v.default?.5:0);
-  return speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-')==='en-GB').sort((a,b)=>rank(b)-rank(a))[0]}
+/* The backup voice, for when Cori is not ready. A woman's voice, British first, then other English ones.
+   Voices whose name does not tell come next. A man's voice is only used when the device has nothing else, so a warning is never lost. */
+const WOMAN=/female|\b(kate|serena|martha|stephanie|hazel|susan|libby|sonia|maisie|bella|hollie|olivia|abbi|catherine|moira|emily|karen|matilda|natasha|tessa|leah|fiona|samantha|ava|allison|joelle|nicky|noelle|susie|victoria|vicki|zoe|zira|aria|jenny|michelle|emma|clara|flo|sandy|shelley|siri female)\b|en-gb-x-(gba|gbc|gbg|fis)|google us english/i,
+  MAN=/(^|[^e])male|\b(daniel|oliver|arthur|george|ryan|thomas|noah|elliot|ethan|alfie|jamie|malcolm|gordon|lee|james|william|rishi|connor|luke|aaron|alex|fred|tom|evan|nathan|reed|rocko|eddy|ralph|junior|albert|grandpa|guy|david|mark|christopher|eric|roger|steffan|brian|andrew|liam)\b|en-gb-x-(gbb|gbd|rjs)/i;
+function bestVoice(list=speechSynthesis.getVoices()){
+  const n=v=>v.name+' '+v.voiceURI,lang=v=>v.lang.replace('_','-').toLowerCase(),land=v=>Math.max(0,['en-us','en-ca','en-za','en-au','en-ie','en-gb'].indexOf(lang(v))),
+    rank=v=>(WOMAN.test(n(v))?200:MAN.test(n(v))?0:100)+land(v)*12+(/premium|natural|neural/i.test(n(v))?8:/enhanced|google/i.test(n(v))?6:0)-(/eloquence|espeak/i.test(n(v))||/^(flo|sandy|shelley|grandma)\b/i.test(v.name)?20:0);
+  return list.filter(v=>/^en\b/.test(lang(v))&&!/^(grandma|bad news|bells|whisper|zarvox|trinoids|boing|bubbles|cellos|jester|organ|superstar|wobble|good news|bahh)\b/i.test(v.name)).sort((a,b)=>rank(b)-rank(a))[0]}
 /* ---------- natural voice ---------- */
-/* A real-sounding British voice that runs on the device, in web/voice/. The phone's own voice steps in while it loads,
-   when it is switched off, or when it is too slow, so a warning is never lost. */
+/* A real-sounding British voice, Cori, that runs on the device, in web/voice/. It loads when the app opens. The device's own
+   voice (see bestVoice) only steps in while it loads or if it fails, so a warning is never lost. */
 const SIZES={model:32002145,wasm:10595041};
-const VOICE={state:'off',on:store.get('lorry.voice')!=='0',pct:0,id:0,jobs:new Map(),made:new Map(),q:[],cur:null,ctx:null,log:[]};
+const VOICE={state:'off',on:true,pct:0,id:0,jobs:new Map(),made:new Map(),q:[],cur:null,ctx:null,log:[]};
 const natural=()=>VOICE.on&&VOICE.state==='ready'&&VOICE.ctx?.state==='running';
 const canTalk=()=>canSpeak||VOICE.state==='ready';
 function voiceShow(){
   const v=VOICE,mb=Math.round((SIZES.model+SIZES.wasm+1.5e6)/1e6);
-  $('vo-note').textContent=!v.on?"Off. Your phone's own voice is used.":v.state==='ready'?'Ready, and saved on this device.':v.state==='load'?(v.pct<100&&!PHONE?'Downloading, '+v.pct+'%':'Getting ready'):v.state==='failed'?"Could not load, so your phone's own voice is used. Refresh the page to try again.":PHONE?'Sounds like a real person. Built in, so it needs no download.':'Sounds like a real person. Downloads '+mb+' MB once, when you find a route.';
+  $('vo-note').textContent=v.state==='ready'?'Ready, and saved on this device.':v.state==='load'?(v.pct<100&&!PHONE?'Downloading, '+v.pct+'%':'Getting ready'):v.state==='failed'?'Could not load. Tap Hear the voice to try again.':PHONE?'Built in.':'Downloads '+mb+' MB once.';
 }
 function loadVoice(){
-  const v=VOICE;if(!v.on||v.state!=='off')return;
-  if(!window.Worker||!window.WebAssembly||location.protocol==='file:'){v.state='failed';voiceShow();return}
+  const v=VOICE;if(v.state==='failed'&&Date.now()-v.failAt>15000)v.state='off';if(v.state!=='off')return;
+  if(!window.Worker||!window.WebAssembly||location.protocol==='file:'){v.state='failed';v.failAt=Date.now();voiceShow();return}
   v.state='load';v.pct=0;voiceShow();
-  const fail=()=>{v.state='failed';v.worker?.terminate();v.worker=null;for(const j of v.jobs.values())j.no();v.jobs.clear();v.made.clear();voiceShow()};
+  const fail=()=>{v.state='failed';v.failAt=Date.now();v.worker?.terminate();v.worker=null;for(const j of v.jobs.values())j.no();v.jobs.clear();v.made.clear();voiceShow()};
   try{v.worker=new Worker('voice/worker.js')}catch{fail();return}
   v.worker.onerror=fail;
   v.worker.onmessage=({data:d})=>{
@@ -807,21 +812,29 @@ function play(){
   const done=()=>{if(v.cur!==c)return;clearTimeout(c.timer);v.cur=null;c.end();if(!v.cur)play()};
   const phone=()=>{
     if(v.cur!==c||c.phone)return;c.phone=true;clearTimeout(c.timer);v.used='phone';if(!canSpeak)return done();
-    const u=c.u=new SpeechSynthesisUtterance(c.text);u.lang='en-GB';const b=bestVoice();if(b)u.voice=b;u.onend=u.onerror=done;
-    const go=()=>{if(v.cur!==c)return;speechSynthesis.speak(u);c.timer=setTimeout(done,3000+c.text.length*130)}; // some phones never report the end
+    const u=c.u=new SpeechSynthesisUtterance(c.text);u.lang='en-GB';u.onend=u.onerror=done;
+    const go=(n=0)=>{if(v.cur!==c)return;const b=bestVoice();if(!b&&n<6){setTimeout(go,100,n+1);return} // some browsers list their voices late
+      if(b){u.voice=b;u.lang=b.lang}v.backup=b?.name;speechSynthesis.speak(u);c.timer=setTimeout(done,3000+c.text.length*130)}; // some phones never report the end
     speechSynthesis.speaking?(speechSynthesis.cancel(),setTimeout(go,80)):go();
   };
-  if(v.ctx&&v.ctx.state!=='running')v.ctx.resume?.().catch(()=>{});
+  // After a call or another app, the sound needs a moment to come back.
+  if(v.ctx&&v.ctx.state!=='running'){v.ctx.resume?.().catch(()=>{});if(v.state==='ready'&&!c.woke){c.woke=true;const t=Date.now(),w=()=>{if(v.cur!==c)return;if(v.ctx.state==='running'||Date.now()-t>700)sing();else setTimeout(w,50)};w();return}}
+  sing();
+  function sing(){
   if(!natural())return phone();
-  c.timer=setTimeout(phone,2500);
+  c.timer=setTimeout(phone,c.vital?3000:4000);
   voiced(c.text,true).then(a=>{
     if(v.cur!==c||c.phone)return;if(v.ctx.state!=='running')return phone();clearTimeout(c.timer);v.used='natural';v.wait=Date.now()-c.t;
     const b=v.ctx.createBuffer(1,a.length,22050);b.copyToChannel(a,0);const s=c.src=v.ctx.createBufferSource();s.buffer=b;s.connect(v.ctx.destination);s.onended=done;s.start();
     c.timer=setTimeout(done,a.length/22.05+1500);
   },phone);
+  }
 }
-$('vo').checked=VOICE.on;$('vo').onchange=()=>{VOICE.on=$('vo').checked;store.set('lorry.voice',VOICE.on?'1':'0');quiet();voiceShow();if(VOICE.on&&routes.length)loadVoice()};
-$('vo-try').onclick=()=>{unlock();loadVoice();const hear=()=>speak('In 200 yards, turn right onto the A49. Then watch for a low bridge.',{urgent:true});if(!VOICE.on||VOICE.state!=='load')return setTimeout(hear,150);const t=setInterval(()=>{if(VOICE.state!=='load'){clearInterval(t);hear()}},300)};
+/* Start waits a few seconds for the voice if it is nearly there, and then goes anyway. */
+let waiting=false;function withVoice(go){
+  unlock();loadVoice();const v=VOICE,t=Date.now(),s=routes[sel];if(v.state!=='load')return go();if(waiting)return;waiting=true;
+  const w=()=>{if(v.state==='load'&&Date.now()-t<8000){say('Getting the voice ready'+(PHONE||v.pct>99?'':', '+v.pct+'%'));setTimeout(w,200);return}waiting=false;say('');if(routes[sel]===s&&!NAV.on)go()};w()}
+$('vo-try').onclick=()=>{unlock();loadVoice();const hear=()=>speak('In 200 yards, turn right onto the A49. Then watch for a low bridge.',{urgent:true});if(VOICE.state!=='load')return setTimeout(hear,150);const t=setInterval(()=>{if(VOICE.state!=='load'){clearInterval(t);hear()}},300)};
 voiceShow();
 
 function hush(){step=-1;playing=false;utter=null;quiet()}
@@ -868,7 +881,7 @@ function list(){
   if(r.ferry?.length)g.append(fact('route',r.ferry.some(f=>f[2]!=='CAR_TRAIN')?'Includes a ferry':'Includes the train through the tunnel','Check times, prices and size limits, and book before you go'));
   g.append(...landFacts(r));
   if(!low){
-    const a=el('button','start','Start'),p=el('button','','Preview');a.type=p.type='button';a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 22l-9-5-9 5z"/></svg>');a.onclick=()=>startNav(r,false);p.onclick=()=>startNav(r,true);bar.append(a,p);goBar()}
+    const a=el('button','start','Start'),p=el('button','','Preview');a.type=p.type='button';a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 22l-9-5-9 5z"/></svg>');a.onclick=()=>withVoice(()=>startNav(r,false));p.onclick=()=>withVoice(()=>startNav(r,true));bar.append(a,p);goBar()}
   if(r.live){
     g.append(fact('car',r.leave-Date.now()>36e5?'Leaving '+when(r.leave):r.delay>=60?'Traffic adds '+Math.round(r.delay/60)+' min':'No traffic delays',r.leave-Date.now()>36e5?'Allows for the usual traffic at that time':'Live traffic'));
     if(!r.inc)g.append(fact('clock',SERVER?'Checking for closures and crashes':'Closures and crashes on this route: not loaded'));
@@ -1358,7 +1371,7 @@ function guide(){
   if(left<35&&!n.arrived){n.arrived=true;talk('You have arrived.',true);strip('You have arrived'+(onward?'. Press End to carry on to '+onward.q:''));banner();clearInterval(n.timer);return}
   if(n.arrived)return;
   // Low bridges and trouble ahead come before ordinary turn calls.
-  for(const a of r.alerts){const d=a.at-n.at;if(a.cam&&(a.van?VANOFF:CAMOFF)[here])continue;if(!a.told&&d>0&&d<(a.within||(a.bad?1.2*MI:2*MI))){a.told=true;if(!a.bad&&!a.cam&&n.toldA?.say===a.say&&Math.abs(n.toldA.at-a.at)<3000)continue;n.toldA=a;talk((d>300?'In '+metresSay(d)+'. ':'')+say1(a.say)+'.',a.bad,a.bad)}}
+  for(const a of r.alerts){const d=a.at-n.at,far=a.within||(a.bad?1.2*MI:2*MI);if(a.cam&&(a.van?VANOFF:CAMOFF)[here])continue;if(!a.told&&d>far&&d<far+v*25)warm('In '+metresSay(far-5)+'. '+say1(a.say)+'.');if(!a.told&&d>0&&d<(a.within||(a.bad?1.2*MI:2*MI))){a.told=true;if(!a.bad&&!a.cam&&n.toldA?.say===a.say&&Math.abs(n.toldA.at-a.at)<3000)continue;n.toldA=a;talk((d>300?'In '+metresSay(d)+'. ':'')+say1(a.say)+'.',a.bad,a.bad)}}
   for(const h of r.hits||[]){const d=hitAt(r,h)-n.at;if(d>60&&d<450&&!n.told2.has(h.id)){n.told2.add(h.id);talk('Height limit in '+metresSay(d)+', '+(Math.floor(h.h*100+1e-6)/100)+' metres.',true,true)}}
   if(t){
     const d=t.at-n.at,fast=v>17,due=Math.max(60,v*(fast?11:7)),stages=[[due,'now'],[fast?805:320,'mid'],...(fast?[[MI*1.05,'far']]:[])];
@@ -1736,7 +1749,7 @@ const JOBS={
 const aheadItem=k=>({title:k.title,sub:distText(k.at)+' from the start'+(k.delay>=60?', adds about '+Math.round(k.delay/60)+' min':''),act:'Map',go:()=>{showHelper(false);sheet('half');map?.easeTo({center:k.p,zoom:14,padding:{...mapPad(),top:210},duration:700});popup(k.p,k.title,k.text)}});
 const ABOUT=[
   [/\bsupport\b|contact|e-?mail|complain|speak to (someone|a person)/,'Open the Support tab to chat with us, or email support@tallroute.com.'],
-  [/voice|speak|speech|sound|mute|quiet|loud/,'Directions are spoken while you drive. Tap Mute on the driving screen to stop them. To change or hear the voice, open Settings, then Voice.'],
+  [/voice|speak|speech|sound|mute|quiet|loud/,'Directions are spoken while you drive. Tap Mute on the driving screen to stop them. To hear the voice, open Settings, then Voice.'],
   [/recent(re|er)|zoom|pinch/,'Pinch or drag the map while driving to look around. Tap Recentre to go back to your lorry.'],
   [/tomtom|live traffic|connect|key/,SERVER?'Live traffic is built in, so there is nothing to connect. It covers crashes, closures, congestion and roadworks in the countries the app covers.':'Open Settings, then Live traffic, and connect a TomTom key. That turns on closures, crashes and congestion for the whole UK.'],
   [/break|tacho|hours|rest\b/,'Under the EU and GB rules most lorries follow, take 45 minutes of break after 4.5 hours of driving. Daily driving is 9 hours, or 10 hours twice a week. Check GOV.UK for your exact rules.'],
@@ -1843,7 +1856,7 @@ let sayT;const navSay=(t,ms)=>{clearTimeout(sayT);$('nav-say').textContent=t;$('
 $('nav-mic').onclick=()=>{if(EAR.on)return stopEar();listen(t=>navSay(t),(t,err)=>{if(!NAV.on)return;const a=t?roadAnswer(t):missed(err);navSay(a,9000);if(a)speak(spoken(a),{urgent:true})});if(EAR.on)navSay('Listening. Try "next services" or "traffic ahead".')};
 if(!PHONE&&!WebEar){document.body.classList.add('nomic');$('nav-mic').hidden=true}
 /* ---------- support: chat, quick answers and email ---------- */
-const MAIL='support@tallroute.com',VER='2026-12-31';
+const MAIL='support@tallroute.com',VER='2027-01-02';
 /* What the driver can pick, and what helps us answer it. */
 const TOPICS=[['A bridge or height is wrong','Which road and town is it near, and what does the sign say?'],['A bad route','Where from, where to, and which road was the problem?'],['Something is not working','What did you tap, and what happened?'],['Live traffic, cameras or parking','What was wrong, and where?'],['An idea for the app','What would help you on the road?'],['Privacy or a complaint','Tell us what happened.'],['Something else','How can we help?']];
 /* The quick answers also stand in for the chat when it cannot be reached. */
@@ -1912,7 +1925,7 @@ $('sup-addr').onclick=async()=>{const s=$('sup-addr').querySelector('small');try
 /* The terms, agreed once on first opening. Raise TERMS when they change in a way drivers should agree to again. */
 const TERMS='2';
 function showTerms(){const y=store.get('lorry.terms')===TERMS;$('terms-ok').textContent=y?'Close':'I agree';$('terms').hidden=false}
-$('terms-ok').onclick=()=>{store.set('lorry.terms',TERMS);$('terms').hidden=true};$('set-terms').onclick=showTerms;if(store.get('lorry.terms')!==TERMS)showTerms();
+$('terms-ok').onclick=()=>{store.set('lorry.terms',TERMS);$('terms').hidden=true;loadVoice()};$('set-terms').onclick=showTerms;if(store.get('lorry.terms')!==TERMS)showTerms();
 /* ---------- driving time and breaks ---------- */
 /* Assimilated (EU) drivers' hours, GOV.UK: 45 min break after 4.5 h of driving; 9 h a day, or 10 h twice a week. */
 const RUN=16200,hm=s=>{const m=Math.max(0,Math.round(s/60)),h=Math.floor(m/60);return(h?h+' h ':'')+(m%60||!h?m%60+' min':'').trim()};
@@ -2173,8 +2186,10 @@ const net=()=>{$('nonet').hidden=navigator.onLine};addEventListener('online',net
 if(!PHONE&&location.protocol==='https:'&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 
-drawH();showLive();refreshView();loadTfl();if(key)connect(key);setInterval(()=>{if(!document.hidden||NAV.on)loadTfl()},3e5);
-window.__lorry={roadMix,costOf,hardMid,stopsOf,bestStops,avoidAhead,addAvoid,blockedBy,get AVOID(){return AVOID},find,get liveOK(){return liveOK},understand,roadAnswer,EAR,get saved(){return saved},PHONE,map,VOICE,human,speak,NAV,onFix,snap,prepare,pointAt,overlap,INC,routeBoxes,area,incidentOn,onRoute,indexLine,decode,REP,hrs,planBreaks,landAt,landsOf,banned,banOn,border,setHere,metresText,BARE,LANDS,along,DB,setHours,sharp,setRoads:j=>{takeRoads(j);for(const r of routes)hard(r);if(routes.length)fresh()},get trips(){return trips},BRIDGES,PLACES,CAMS,camsOn,camOk,send,get routes(){return routes},data};
+drawH();showLive();refreshView();loadTfl();setTimeout(()=>{if(store.get('lorry.terms')===TERMS&&!navigator.connection?.saveData)loadVoice()},1500);
+if(canSpeak)try{speechSynthesis.getVoices()}catch{} // some browsers only fetch the list once asked
+if(key)connect(key);setInterval(()=>{if(!document.hidden||NAV.on)loadTfl()},3e5);
+window.__lorry={bestVoice,roadMix,costOf,hardMid,stopsOf,bestStops,avoidAhead,addAvoid,blockedBy,get AVOID(){return AVOID},find,get liveOK(){return liveOK},understand,roadAnswer,EAR,get saved(){return saved},PHONE,map,VOICE,human,speak,NAV,onFix,snap,prepare,pointAt,overlap,INC,routeBoxes,area,incidentOn,onRoute,indexLine,decode,REP,hrs,planBreaks,landAt,landsOf,banned,banOn,border,setHere,metresText,BARE,LANDS,along,DB,setHours,sharp,setRoads:j=>{takeRoads(j);for(const r of routes)hard(r);if(routes.length)fresh()},get trips(){return trips},BRIDGES,PLACES,CAMS,camsOn,camOk,send,get routes(){return routes},data};
 }
 </script>
 </body></html>
